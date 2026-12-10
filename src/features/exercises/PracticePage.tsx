@@ -59,6 +59,8 @@ export function PracticePage() {
 
   /** Al elegir un tema se van trayendo sus ejercicios, para que «Empezar» no espere */
   const choose = (t: string) => {
+    // Un segundo clic en el tema elegido lo quita
+    if (t === theme) return setTheme(undefined);
     setTheme(t);
     loadPuzzlesFor(rating, t, new Set(Object.keys(progress.exercises))).catch(() => undefined);
   };
@@ -138,8 +140,8 @@ export function PracticePage() {
       <SessionSummary
         results={results}
         onRetryMistakes={retryMistakes}
-        primary={daily.fromDaily ? { label: daily.continueLabel, to: daily.continueTo } : { label: 'Otra ronda con ejercicios nuevos', onClick: start }}
-        secondary={daily.fromDaily ? { label: 'Seguir practicando', onClick: start } : { label: 'Volver al inicio', to: '/' }}
+        primary={daily.fromDaily ? { label: daily.continueLabel, to: daily.continueTo } : { label: 'Otra ronda', onClick: start }}
+        secondary={daily.fromDaily ? { label: 'Seguir practicando', onClick: start } : { label: 'Ir al inicio', to: '/' }}
       />
     );
   }
@@ -171,7 +173,7 @@ export function PracticePage() {
     <div className={styles.page}>
       <PageHeader compact icon="puzzle" title="Resolver ejercicios" subtitle={`Siempre ejercicios nuevos, a tu nivel (rating ${rating}). Abre un tema y elige el que quieras practicar.`} />
       <div className={styles.group} role="radiogroup" aria-label="Tema de práctica">
-        <button type="button" role="radio" aria-checked={theme === null} className={[styles.theme, styles.mix, theme === null && styles.on].filter(Boolean).join(' ')} onClick={() => setTheme(null)}>
+        <button type="button" role="radio" aria-checked={theme === null} className={[styles.theme, styles.mix, theme === null && styles.on].filter(Boolean).join(' ')} onClick={() => setTheme(theme === null ? undefined : null)}>
           <PieceScene size={64} scene={{ b: 'r.bqk/...../..N../.P..B/R..QK', a: ['2,2>3,0'] }} />
           <span className={styles.themeBody}>
             <span className={styles.themeName}>Mezcla de todos los temas</span>
@@ -180,7 +182,7 @@ export function PracticePage() {
           <Radio on={theme === null} />
         </button>
         {grouped.map((g) => {
-          const isOpen = openGroups.has(g.id) || g.items.some(([t]) => t === theme);
+          const isOpen = openGroups.has(g.id);
           const panelId = `group-${g.id}`;
           return (
             <section key={g.id} className={styles.accordion} aria-label={g.label}>
