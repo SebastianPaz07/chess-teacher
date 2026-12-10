@@ -15,16 +15,22 @@ interface PuzzleBoardProps {
   onFinish?: (r: PuzzleResult) => void;
   onMistake?: (mistakes: number) => void;
   onCorrect?: () => void;
+  /** El alumno pidió la pista */
+  onHint?: () => void;
   showHelp?: boolean;
   maxWidth?: number;
   footer?: ReactNode;
 }
 
 /** Tablero de ejercicio reutilizable (lecciones, práctica, repaso, rush, test). */
-export function PuzzleBoard({ fen, solution, prompt, heading,maxMistakes, onFinish, onMistake, onCorrect, showHelp = true, maxWidth, footer }: PuzzleBoardProps) {
+export function PuzzleBoard({ fen, solution, prompt, heading,maxMistakes, onFinish, onMistake, onCorrect, onHint, showHelp = true, maxWidth, footer }: PuzzleBoardProps) {
   const p = usePuzzle({ fen, solution, maxMistakes, onFinish, onMistake, onCorrect });
   const toMove = p.playerColor === 'w' ? 'Juegan blancas' : 'Juegan negras';
   const { nav } = p;
+  const askHint = () => {
+    p.hint();
+    onHint?.();
+  };
 
   // Flechas del teclado para revisar el ejercicio terminado
   useEffect(() => {
@@ -68,6 +74,21 @@ export function PuzzleBoard({ fen, solution, prompt, heading,maxMistakes, onFini
         maxWidth={maxWidth}
         highlights={p.hintSquare ? { [p.hintSquare]: 'rgba(224, 165, 38, 0.65)' } : undefined}
         arrows={p.solutionArrow ? [[...p.solutionArrow, 'rgb(192, 57, 43)']] : undefined}
+        // Terminado el ejercicio, se pueden probar otras jugadas desde cualquier punto
+        explorable={nav.enabled || p.status !== 'playing'}
+        footer={
+          nav.enabled && (
+            <div className={styles.nav} role="group" aria-label="Revisar jugadas">
+              <Button size="sm" variant="ghost" icon="skip-back" onClick={nav.first} disabled={nav.index === 0} aria-label="Posición inicial" />
+              <Button size="sm" variant="secondary" icon="prev" onClick={nav.prev} disabled={nav.index === 0} aria-label="Jugada anterior" />
+              <span className={styles.navCount}>
+                {nav.index === 0 ? 'Inicio' : toSpanishSan(p.frames[nav.index]?.san ?? '')} · {nav.index}/{nav.total}
+              </span>
+              <Button size="sm" variant="secondary" icon="next" onClick={nav.next} disabled={nav.index === nav.total} aria-label="Jugada siguiente" />
+              <Button size="sm" variant="ghost" icon="skip-forward" onClick={nav.last} disabled={nav.index === nav.total} aria-label="Posición final" />
+            </div>
+          )
+        }
       />
 
 
@@ -81,7 +102,7 @@ export function PuzzleBoard({ fen, solution, prompt, heading,maxMistakes, onFini
               Seguir pensando
             </Button>
             {showHelp && (
-              <Button size="sm" variant="secondary" icon="hint" onClick={p.hint}>
+              <Button size="sm" variant="secondary" icon="hint" onClick={askHint}>
                 Pista
               </Button>
             )}
@@ -102,7 +123,7 @@ export function PuzzleBoard({ fen, solution, prompt, heading,maxMistakes, onFini
 
       {showHelp && p.status === 'playing' && !p.stuck && (
         <div className={styles.help}>
-          <Button size="sm" variant="secondary" icon="hint" onClick={p.hint}>
+          <Button size="sm" variant="secondary" icon="hint" onClick={askHint}>
             Pista
           </Button>
           <Button size="sm" variant="ghost" onClick={p.reveal}>
@@ -111,17 +132,6 @@ export function PuzzleBoard({ fen, solution, prompt, heading,maxMistakes, onFini
         </div>
       )}
 
-      {nav.enabled && (
-        <div className={styles.nav} role="group" aria-label="Revisar jugadas">
-          <Button size="sm" variant="ghost" icon="skip-back" onClick={nav.first} disabled={nav.index === 0} aria-label="Posición inicial" />
-          <Button size="sm" variant="secondary" icon="prev" onClick={nav.prev} disabled={nav.index === 0} aria-label="Jugada anterior" />
-          <span className={styles.navCount}>
-            {nav.index === 0 ? 'Inicio' : toSpanishSan(p.frames[nav.index]?.san ?? '')} · {nav.index}/{nav.total}
-          </span>
-          <Button size="sm" variant="secondary" icon="next" onClick={nav.next} disabled={nav.index === nav.total} aria-label="Jugada siguiente" />
-          <Button size="sm" variant="ghost" icon="skip-forward" onClick={nav.last} disabled={nav.index === nav.total} aria-label="Posición final" />
-        </div>
-      )}
       {footer}
     </div>
   );

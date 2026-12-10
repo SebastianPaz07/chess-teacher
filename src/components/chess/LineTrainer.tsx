@@ -151,6 +151,7 @@ export function LineTrainer({ moves, side, orientation, notes = {}, startPly = 0
         lastMove={lastMove}
         flash={flash}
         arrows={hintArrow}
+        explorable={done}
         maxWidth={maxWidth}
       />
       {feedbackFirst && feedback}
