@@ -1,14 +1,14 @@
 import { Icon } from '@/components/ui/Icon';
 import { motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
-import { Badge, Button, Card } from '@/components/ui';
-import { BoardTip } from '@/components/ui/BoardTip';
+import { Badge, Button } from '@/components/ui';
 import type { Exercise } from '@/content/schema';
 import { themeLabel } from '../themes';
 import { celebrate } from '@/features/gamification/components/RewardsCenter';
 import { DAILY_GAIN_CAP } from '@/services/game/rating';
 import { useGameStore } from '@/store/gameStore';
 import type { SessionResult } from './ExerciseSession';
+import styles from './SessionSummary.module.css';
 
 interface Props {
   results: SessionResult[];
@@ -39,72 +39,64 @@ export function SessionSummary({ results, title = '¡Sesión terminada!', primar
   }, [results.length, solved]);
 
   return (
-    <div style={{ maxWidth: 560, margin: '0 auto', textAlign: 'center' }} className="stack">
-      <div style={{ fontSize: '4rem', display: 'flex', justifyContent: 'center' }}><Icon name={solved === results.length ? 'trophy' : solved > 0 ? 'strength' : 'books'} weight="light" /></div>
-      <h1>{title}</h1>
-      <div className="grid-auto" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
-        <Card tone="success">
-          <strong style={{ fontSize: '1.5rem' }}>
+    <div className={styles.page}>
+      <header className={styles.head}>
+        <span className={styles.medal}>
+          <Icon name={solved === results.length ? 'trophy' : solved > 0 ? 'strength' : 'books'} />
+        </span>
+        <h1>{title}</h1>
+      </header>
+
+      <dl className={styles.stats}>
+        <div>
+          <dt>Resueltos</dt>
+          <dd className={styles.good}>
             {solved}/{results.length}
-          </strong>
-          <div className="muted">Resueltos</div>
-        </Card>
-        <Card tone="accent">
-          <strong style={{ fontSize: '1.5rem' }}>{clean}</strong>
-          <div className="muted">A la primera</div>
-        </Card>
-        <Card tone="primary">
-          <strong style={{ fontSize: '1.5rem' }}>{failed.length}</strong>
-          <div className="muted">A repasar</div>
-        </Card>
-      </div>
+          </dd>
+        </div>
+        <div>
+          <dt>A la primera</dt>
+          <dd>{clean}</dd>
+        </div>
+        <div>
+          <dt>A repasar</dt>
+          <dd className={failed.length ? styles.bad : undefined}>{failed.length}</dd>
+        </div>
+      </dl>
+
       {ratingChange && (
-        <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: 'spring', stiffness: 220, damping: 14, delay: 0.2 }}>
-        <Card tone="primary" icon="chart" title="Tu puntaje en esta sesión">
-          <p style={{ margin: 0 }}>
-            <strong style={{ color: 'var(--color-success)' }}>+{ratingChange.gain}</strong> ganados
-            {ratingChange.loss > 0 && (
-              <>
-                {' · '}
-                <strong style={{ color: 'var(--color-danger)' }}>−{ratingChange.loss}</strong> perdidos
-              </>
-            )}
-          </p>
-          <p style={{ margin: 0 }}>
-            Total: <strong>{ratingChange.delta >= 0 ? '+' : ''}{ratingChange.delta}</strong> → nuevo puntaje <strong>{ratingChange.rating}</strong>
-          </p>
-        </Card>
+        <motion.div className={styles.panel} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 }}>
+          <span className={styles.label}>Tu puntaje</span>
+          <span className={styles.rating}>
+            {ratingChange.rating}
+            <small className={ratingChange.delta >= 0 ? styles.good : styles.bad}>
+              {ratingChange.delta >= 0 ? '+' : '−'}
+              {Math.abs(ratingChange.delta)}
+            </small>
+          </span>
         </motion.div>
       )}
-      {capped && (
-        <p className="muted" style={{ margin: 0 }}>
-          Ya sumaste el máximo de puntaje de hoy (+{DAILY_GAIN_CAP}). Los siguientes aciertos dan XP y práctica; mañana vuelve a subir.
-        </p>
-      )}
+      {capped && <p className={styles.note}>Máximo de hoy alcanzado (+{DAILY_GAIN_CAP}).</p>}
+
       {failed.length > 0 && (
-        <Card tone="danger" icon="review" title={`Para repasar (${failed.length})`} subtitle="Estos ejercicios los fallaste o los resolviste con errores. También volverán en tu repaso de mañana.">
-          <ul className="stack" style={{ listStyle: 'none', margin: 0, padding: 0, textAlign: 'left', gap: 'var(--space-2)' }}>
+        <section className={styles.panel} aria-label="Para repasar">
+          <span className={styles.label}>Para repasar</span>
+          <ul className={styles.list}>
             {failed.map(({ exercise: ex, result }) => (
-              <li key={ex.id} className="row" style={{ justifyContent: 'space-between', borderTop: '1px solid var(--color-border)', paddingTop: 'var(--space-2)' }}>
-                <span style={{ minWidth: 0 }}>
-                  <strong>{ex.title ?? themeLabel(ex.themes[0])}</strong>
-                  <br />
-                  <span className="muted" style={{ fontSize: '0.82rem' }}>
-                    {ex.themes.slice(0, 2).map(themeLabel).join(' · ')} · rating {ex.rating}
-                  </span>
-                </span>
+              <li key={ex.id}>
+                <strong>{ex.title ?? themeLabel(ex.themes[0])}</strong>
                 <Badge tone={result.success ? 'accent' : 'danger'}>{result.success ? 'Con errores' : 'Fallado'}</Badge>
               </li>
             ))}
           </ul>
-          <BoardTip />
           {onRetryMistakes && (
-            <Button block variant="secondary" icon="review" onClick={() => onRetryMistakes(failed.map((f) => f.exercise))} style={{ marginTop: 'var(--space-3)' }}>
-              Repasarlos ahora
+            <Button block variant="secondary" icon="review" onClick={() => onRetryMistakes(failed.map((f) => f.exercise))}>
+              Repasar ahora
             </Button>
           )}
-        </Card>
+        </section>
       )}
+
       <Button size="lg" block onClick={primary.onClick} to={primary.to}>
         {primary.label}
       </Button>

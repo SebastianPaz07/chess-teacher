@@ -10,6 +10,9 @@
   .title { font-size: 1.5rem; }
 }
 
-/* Botón de avanzar: va tras el tablero y la explicación, sin tapar nada */
+/* Botón de avanzar: queda a la vista al pie de la pantalla (los avisos salen arriba) */
+.actions { position: sticky; bottom: calc(var(--bottom-nav) + var(--space-3) + env(safe-area-inset-bottom)); z-index: 40; }
+@media (min-width: 1100px) {
+  .actions { bottom: var(--space-3); }
+}
 .actions:empty { display: none; }
-.resume { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: 0.85rem; color: var(--color-text-muted); }

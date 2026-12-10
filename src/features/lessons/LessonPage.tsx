@@ -59,7 +59,7 @@ function LessonRunner({ lessonId, onRetry }: { lessonId: string; onRetry: () => 
   const [mistakes, setMistakes] = useState(startAt ? (draft?.mistakes ?? 0) : 0);
   const [combo, setCombo] = useState(0);
   const [bonusXp, setBonusXp] = useState(0);
-  const [teacher, setTeacher] = useState<{ msg: string; mood: TeacherMood }>({ msg: teacherSays('lessonStart'), mood: 'neutral' });
+  const [teacher, setTeacher] = useState<{ msg: string; mood: TeacherMood } | null>(null);
   const [summary, setSummary] = useState<LessonSummary | null>(null);
   const finished = useRef(false);
   const [partDone, setPartDone] = useState(false);
@@ -112,7 +112,7 @@ function LessonRunner({ lessonId, onRetry }: { lessonId: string; onRetry: () => 
         daily.complete();
         setPartDone(true);
       }
-      if (!isGraded(lesson.steps[index + 1])) setTeacher((t) => ({ ...t, mood: 'neutral' }));
+      if (!isGraded(lesson.steps[index + 1])) setTeacher((t) => t && { ...t, mood: 'neutral' });
       // El paso nuevo empieza arriba
       window.scrollTo(0, 0);
     }
@@ -171,21 +171,6 @@ function LessonRunner({ lessonId, onRetry }: { lessonId: string; onRetry: () => 
         </h1>
       </div>
 
-      {startAt > 0 && index === startAt && (
-        <div className={styles.resume}>
-          <span>Retomas donde quedaste (paso {startAt + 1} de {lesson.steps.length}).</span>
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={() => {
-              saveDraft(lesson.id, null);
-              onRetry();
-            }}
-          >
-            Empezar de nuevo
-          </Button>
-        </div>
-      )}
 
       <AnimatePresence mode="wait">
         <motion.div key={index} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.25 }}>
@@ -194,9 +179,11 @@ function LessonRunner({ lessonId, onRetry }: { lessonId: string; onRetry: () => 
           </LessonActionSlot.Provider>
         </motion.div>
       </AnimatePresence>
-      <div className={styles.teacher}>
-        <TeacherBubble message={teacher.msg} mood={teacher.mood} />
-      </div>
+      {teacher && (
+        <div className={styles.teacher}>
+          <TeacherBubble message={teacher.msg} mood={teacher.mood} />
+        </div>
+      )}
       <div ref={setSlot} className={styles.actions} />
 
       {lesson.sources.length > 0 && (

@@ -1,4 +1,6 @@
-import { Button, Card } from '@/components/ui';
+import { Button } from '@/components/ui';
+import { Icon } from '@/components/ui/Icon';
+import styles from '@/features/exercises/components/SessionSummary.module.css';
 
 interface Props {
   /** Pasos hechos hoy: [from, to) */
@@ -10,34 +12,59 @@ interface Props {
   onKeepGoing: () => void;
 }
 
-/** Fin de la parte de hoy de una lección larga: qué hiciste, por qué se detiene aquí y qué sigue. */
+/**
+ * Fin de la parte de hoy de una lección larga, con el estilo del resumen de ejercicios.
+ * Si no queda nada más en el plan, ya cumplió su tiempo: terminar la lección es lo que falta.
+ */
 export function LessonPartDone({ from, to, total, next, onKeepGoing }: Props) {
+  const left = total - to;
   return (
-    <div style={{ maxWidth: 560, margin: '0 auto' }}>
-      <Card tone="success" icon="check-circle" title="Parte de hoy completada" subtitle={`Hiciste los pasos ${from + 1} a ${to} de ${total} de esta lección.`}>
-        <div className="stack">
-          <p style={{ margin: 0 }}>
-            Es una lección larga, así que tu plan la reparte para que quepa en tu tiempo. Quedó guardada: la próxima vez sigues desde el paso {to + 1}.
-          </p>
-          {next ? (
-            <Button to={next.to} size="lg" block icon="arrow-right">
-              Siguiente paso del plan
-            </Button>
-          ) : (
-            <Button to="/" size="lg" block icon="check">
-              Terminar y volver al inicio
-            </Button>
-          )}
-          {next && (
-            <p className="muted" style={{ margin: 0, fontSize: '0.85rem' }}>
-              Sigue: {next.title}
-            </p>
-          )}
-          <Button variant="secondary" block onClick={onKeepGoing}>
-            Seguir con esta lección ahora
-          </Button>
+    <div className={styles.page}>
+      <header className={styles.head}>
+        <span className={styles.medal}>
+          <Icon name="check" />
+        </span>
+        <h1>{next ? '¡Parte de la lección lista!' : '¡Cumpliste tu tiempo de hoy!'}</h1>
+      </header>
+
+      <dl className={styles.stats}>
+        <div>
+          <dt>Pasos de hoy</dt>
+          <dd className={styles.good}>{to - from}</dd>
         </div>
-      </Card>
+        <div>
+          <dt>Por hacer</dt>
+          <dd>{left}</dd>
+        </div>
+        <div>
+          <dt>En total</dt>
+          <dd>{total}</dd>
+        </div>
+      </dl>
+
+      <p className={styles.note}>
+        {next ? 'Tu plan de hoy sigue. El resto de la lección quedó guardado.' : 'Aún falta parte de esta lección. Termínala ahora o sigue otro día.'}
+      </p>
+
+      {next ? (
+        <>
+          <Button size="lg" block to={next.to}>
+            Continuar con: {next.title}
+          </Button>
+          <Button variant="ghost" onClick={onKeepGoing}>
+            Terminar la lección ahora
+          </Button>
+        </>
+      ) : (
+        <>
+          <Button size="lg" block onClick={onKeepGoing}>
+            Terminar la lección
+          </Button>
+          <Button variant="ghost" to="/">
+            Dejarlo por hoy
+          </Button>
+        </>
+      )}
     </div>
   );
 }
