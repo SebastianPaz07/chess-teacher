@@ -1,5 +1,5 @@
 import { Icon } from '@/components/ui/Icon';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Chess } from 'chess.js';
 import { Button } from '@/components/ui';
 import { resolveFen, trySan } from '@/services/chess/chessUtils';
@@ -28,6 +28,8 @@ const PLAY_NOTE_MS = 3500;
 export function BoardStepper({ fen = 'start', moves, notes = {}, arrows, orientation = 'white', maxWidth, playable, onEnd }: BoardStepperProps) {
   const [ply, setPly] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [showMoves, setShowMoves] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
   const frames = useMemo(() => {
     const c = new Chess(resolveFen(fen));
     const out = [{ fen: c.fen(), last: null as [string, string] | null }];
@@ -71,7 +73,23 @@ export function BoardStepper({ fen = 'start', moves, notes = {}, arrows, orienta
   }, [atEnd]);
 
   return (
-    <div className={styles.wrap}>
+    <div ref={wrapRef} className={styles.wrap}>
+      {/* Reproducir va arriba: se ve sin bajar */}
+      {playable && moves.length > 0 && (
+        <Button
+          size="sm"
+          block
+          icon={playing ? 'pause' : 'play'}
+          onClick={() => {
+            if (atEnd) setPly(0);
+            // Al reproducir, el tablero queda entero en pantalla
+            if (!playing) wrapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setPlaying((p) => !p);
+          }}
+        >
+          {playing ? 'Pausar' : atEnd ? 'Reproducir desde el inicio' : 'Reproducir'}
+        </Button>
+      )}
       <ChessBoard fen={frame.fen} lastMove={frame.last} orientation={orientation} arrows={ply === 0 ? arrows : undefined} maxWidth={maxWidth} />
       {moves.length > 0 && (
         <>
@@ -92,21 +110,14 @@ export function BoardStepper({ fen = 'start', moves, notes = {}, arrows, orienta
               <Icon name="skip-forward" weight="bold" />
             </Button>
           </div>
-          {playable && (
-            <Button
-              size="sm"
-              variant="secondary"
-              block
-              onClick={() => {
-                if (atEnd) setPly(0);
-                setPlaying((p) => !p);
-              }}
-            >
-              {playing ? 'Pausar' : atEnd ? 'Reproducir desde el inicio' : 'Reproducir'}
-            </Button>
-          )}
           {playable && note && <p className={styles.note}>{note}</p>}
-          <MoveList moves={moves} startPly={startPly} current={ply - 1} onSelect={(i) => goTo(i + 1)} />
+          <div className={styles.moves}>
+            <button type="button" className={styles.movesToggle} onClick={() => setShowMoves((v) => !v)} aria-expanded={showMoves}>
+              Jugadas
+              <Icon name="caret-down" className={showMoves ? styles.caretOpen : undefined} />
+            </button>
+            {showMoves && <MoveList moves={moves} startPly={startPly} current={ply - 1} onSelect={(i) => goTo(i + 1)} />}
+          </div>
         </>
       )}
       {!playable && note && <p className={styles.note}>{note}</p>}

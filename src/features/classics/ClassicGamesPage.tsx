@@ -82,19 +82,17 @@ export function ClassicGamesPage() {
         />
         {phase === 'ver' ? (
           <div className="stack" style={{ maxWidth: 560 }}>
+            <p className="muted" style={{ margin: 0 }}>
+              Dale a «Reproducir» y analiza con calma. Si puedes, juega la partida en un tablero físico.
+            </p>
             <BoardStepper key={game.id} moves={game.moves} notes={game.notes} orientation={orientation} onEnd={() => setSeen(true)} playable />
-            {seen ? (
+            {seen && (
               <Card tone="accent" icon="target" title="Ya viste la partida completa" subtitle="Ahora muévela tú desde la primera jugada para aprendértela de memoria.">
                 <Button size="lg" block onClick={practice} icon="play">
                   Practicar la partida
                 </Button>
               </Card>
-            ) : (
-              <p className="muted" style={{ margin: 0 }}>
-                Pulsa «Reproducir» o avanza jugada por jugada. Cuando quieras, pasa a «Practicar».
-              </p>
             )}
-            <BoardTip what="partida" />
           </div>
         ) : (
           <div className="stack" style={{ maxWidth: 560 }}>

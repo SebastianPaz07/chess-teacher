@@ -2,3 +2,12 @@
 .controls { display: flex; align-items: center; justify-content: center; gap: var(--space-2); }
 .counter { font-weight: 600; min-width: 54px; text-align: center; font-variant-numeric: tabular-nums; }
 .note { background: var(--color-surface-2); border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); margin: 0; font-family: var(--font-display); font-style: italic; font-size: 1.02rem; }
+
+/* Una sola tarjeta: la cabecera y, dentro, las jugadas */
+.moves { border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.movesToggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: var(--tap); padding: 0 var(--space-3); border: none; border-radius: inherit; background: transparent; color: var(--color-text); font-weight: 700; cursor: pointer; }
+.moves > div { padding: var(--space-2) var(--space-3); border-bottom: none; }
+.caretOpen { transform: rotate(180deg); }
+
+/* Al acomodar la pantalla, la cabecera fija no tapa el tablero */
+.wrap { scroll-margin-top: 72px; }

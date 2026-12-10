@@ -23,7 +23,7 @@ const ICONS = {
   notebook: 'notebook', review: 'arrows-clockwise', lightning: 'lightning', classic: 'bank', trophy: 'trophy', medal: 'medal',
   progress: 'trend-up', chart: 'chart-line-up', video: 'film-slate', settings: 'gear-six', compass: 'compass', fire: 'fire',
   star: 'star', target: 'target', crosshair: 'crosshair', lock: 'lock', unlock: 'lock-open', hint: 'lightbulb',
-  'check-circle': 'check-circle', check: 'check', 'x-circle': 'x-circle', close: 'x', play: 'play', wall: 'wall',
+  'check-circle': 'check-circle', check: 'check', 'x-circle': 'x-circle', close: 'x', play: 'play', pause: 'pause', wall: 'wall',
   rocket: 'rocket', diamond: 'diamond', flag: 'flag-checkered', brain: 'brain', calendar: 'calendar-blank',
   comment: 'chat-circle-text', crown: 'crown', eye: 'eye', castle: 'castle-turret', student: 'student',
   teacher: 'chalkboard-teacher', fork: 'fork-knife', scales: 'scales', sword: 'sword', flask: 'flask', shield: 'shield',
