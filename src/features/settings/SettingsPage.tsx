@@ -11,6 +11,8 @@ import { clubRepo } from '@/services/club';
 import { signOutAndClear } from '@/services/account/cloudSync';
 import { useClubStore } from '@/store/clubStore';
 import { formatDays } from '@/features/onboarding/days';
+import { InstallModal } from '@/features/install/InstallHint';
+import { useInstallStore } from '@/features/install/installPrompt';
 import styles from './SettingsPage.module.css';
 
 export function SettingsPage() {
@@ -22,6 +24,8 @@ export function SettingsPage() {
   const rating = useGameStore((st) => st.rating);
   const club = useClubStore();
   const [confirmLeave, setConfirmLeave] = useState(false);
+  const installed = useInstallStore((st) => st.installed);
+  const [showInstall, setShowInstall] = useState(false);
   const [simMsg, setSimMsg] = useState<string | null>(null);
 
   const sim = async (label: string, fn: () => Promise<void> | void) => {
@@ -150,6 +154,14 @@ export function SettingsPage() {
           </select>
         </label>
       </Card>
+      {!installed && (
+        <Card title="Instalar en tu celular" icon="home" subtitle="Pon ChezzClub en tu pantalla de inicio y ábrela como una app.">
+          <Button variant="secondary" onClick={() => setShowInstall(true)}>
+            Ver cómo
+          </Button>
+        </Card>
+      )}
+      <InstallModal open={showInstall} onClose={() => setShowInstall(false)} />
       <Card title="Tus datos" icon="notebook" subtitle={club.session ? 'Tu progreso se guarda en tu cuenta. Al cerrar sesión se quita de este navegador.' : 'Sin sesión, el progreso se guarda solo en este navegador.'}>
         <div className="row">
           <Button variant="secondary" onClick={download}>

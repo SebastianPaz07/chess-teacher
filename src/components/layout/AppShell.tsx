@@ -4,6 +4,7 @@ import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Icon } from '@/components/ui/Icon';
 import { DailyStepBanner } from '@/features/daily-plan/components/DailyStepBanner';
 import { RewardsCenter } from '@/features/gamification/components/RewardsCenter';
+import { InstallHint } from '@/features/install/InstallHint';
 import { useStudyTimer } from '@/hooks/useStudyTimer';
 import { useSettingsStore } from '@/store/settingsStore';
 import { isSectionRoot, SECTIONS, sectionOf } from './navigation';
@@ -93,6 +94,7 @@ export function AppShell() {
       )}
 
       <RewardsCenter />
+      <InstallHint active={location.pathname === '/' || location.pathname === '/empezar'} />
     </div>
   );
 }
