@@ -10,12 +10,13 @@ interface AuthState {
   /** Hay un proyecto Supabase configurado (si no, solo modo local/demo) */
   enabled: boolean;
   init: () => Promise<void>;
-  signInWithMagicLink: (email: string) => Promise<void>;
+  /** `next`: a dónde ir al abrir el enlace (p. ej. una invitación a un club) */
+  signInWithMagicLink: (email: string, next?: string) => Promise<void>;
   /** Devuelve false si falta confirmar el correo */
   signInWithPassword: (email: string, password: string) => Promise<boolean>;
   /** Devuelve true si la cuenta quedó activa; false si falta confirmar el correo */
-  signUp: (email: string, password: string) => Promise<boolean>;
-  resendConfirmation: (email: string) => Promise<void>;
+  signUp: (email: string, password: string, next?: string) => Promise<boolean>;
+  resendConfirmation: (email: string, next?: string) => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   updatePassword: (password: string) => Promise<void>;
   signOut: () => Promise<void>;
@@ -46,7 +47,7 @@ async function bridgeDemoClub(session: Session | null) {
 }
 
 /** A donde vuelven los enlaces del correo (acceso y confirmación): la sesión se abre sola al llegar */
-const emailRedirectTo = () => `${window.location.origin}/entrar`;
+const emailRedirectTo = (next?: string) => `${window.location.origin}/entrar${next ? `?next=${encodeURIComponent(next)}` : ''}`;
 
 const need = () => {
   if (!supabase) throw new Error('El inicio de sesión no está configurado todavía.');
@@ -91,9 +92,9 @@ export const useAuthStore = create<AuthState>()((set) => ({
     void bridgeDemoClub(data.session).catch(() => undefined);
   },
 
-  signInWithMagicLink: async (email) => {
+  signInWithMagicLink: async (email, next) => {
     const sb = need();
-    await run(() => sb.auth.signInWithOtp({ email, options: { emailRedirectTo: emailRedirectTo() } }));
+    await run(() => sb.auth.signInWithOtp({ email, options: { emailRedirectTo: emailRedirectTo(next) } }));
   },
 
   signInWithPassword: async (email, password) => {
@@ -104,17 +105,17 @@ export const useAuthStore = create<AuthState>()((set) => ({
     return true;
   },
 
-  signUp: async (email, password) => {
+  signUp: async (email, password, next) => {
     const sb = need();
-    const data = (await run(() => sb.auth.signUp({ email, password, options: { emailRedirectTo: emailRedirectTo() } }))) as { session: Session | null; user: User | null };
+    const data = (await run(() => sb.auth.signUp({ email, password, options: { emailRedirectTo: emailRedirectTo(next) } }))) as { session: Session | null; user: User | null };
     // Con un correo ya confirmado, Supabase responde sin error pero no envía nada: el usuario llega sin identidades
     if (data.user?.identities?.length === 0) throw new Error('Ese correo ya tiene una cuenta. Entra con tu contraseña o usa «Olvidé mi contraseña» para crear una.');
     return !!data.session;
   },
 
-  resendConfirmation: async (email) => {
+  resendConfirmation: async (email, next) => {
     const sb = need();
-    await run(() => sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: emailRedirectTo() } }));
+    await run(() => sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: emailRedirectTo(next) } }));
   },
 
   resetPassword: async (email) => {

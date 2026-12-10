@@ -11,10 +11,7 @@ import styles from '@/features/club/club.module.css';
 type Mode = 'link' | 'password';
 type Step = 'form' | 'sent-link' | 'sent-confirm' | 'sent-reset';
 
-/** Por ahora solo se entra con enlace por correo; en `true` vuelve «Correo y contraseña» */
-const PASSWORD_LOGIN: boolean = false;
-
-/** El enlace de confirmación vuelve a /entrar sin más datos: aquí se recuerda a dónde iba el usuario */
+/** Respaldo por si el enlace del correo vuelve a /entrar sin destino: aquí se recuerda a dónde iba el usuario */
 const NEXT_KEY = 'chess-teacher:next-after-confirm';
 
 /** Si el enlace del correo caducó o ya se usó, Supabase lo avisa en la dirección */
@@ -38,7 +35,7 @@ export function LoginPage() {
   const clubStatus = useClubStore((s) => s.status);
   const refresh = useClubStore((s) => s.refresh);
   const wantsSignup = params.get('registro') === '1';
-  const [mode, setMode] = useState<Mode>(PASSWORD_LOGIN && wantsSignup ? 'password' : 'link');
+  const [mode, setMode] = useState<Mode>(wantsSignup ? 'password' : 'link');
   const [creating, setCreating] = useState(wantsSignup);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -72,7 +69,10 @@ export function LoginPage() {
   const submitLink = (e: FormEvent) => {
     e.preventDefault();
     void guard(async () => {
-      if (auth.enabled) await auth.signInWithMagicLink(email);
+      // Una invitación no se puede perder: viaja en el enlace (sirve en otro navegador) y queda guardada aquí
+      if (forced) localStorage.setItem(NEXT_KEY, next);
+      else localStorage.removeItem(NEXT_KEY);
+      if (auth.enabled) await auth.signInWithMagicLink(email, forced ? next : undefined);
       else if (import.meta.env.DEV) await clubRepo.requestMagicLink(email);
       else throw new Error('Esta versión aún no está conectada al servicio de correo (faltan las variables VITE_SUPABASE_* en el despliegue).');
       setStep('sent-link');
@@ -82,7 +82,7 @@ export function LoginPage() {
   const submitPassword = (e: FormEvent) => {
     e.preventDefault();
     void guard(async () => {
-      const active = creating ? await auth.signUp(email, password) : await auth.signInWithPassword(email, password);
+      const active = creating ? await auth.signUp(email, password, forced ? next : undefined) : await auth.signInWithPassword(email, password);
       if (!active) {
         localStorage.setItem(NEXT_KEY, next);
         setResent(false);
@@ -93,7 +93,7 @@ export function LoginPage() {
 
   const resend = () => {
     void guard(async () => {
-      await auth.resendConfirmation(email);
+      await auth.resendConfirmation(email, forced ? next : undefined);
       setResent(true);
     });
   };
@@ -205,7 +205,7 @@ export function LoginPage() {
     <div className={styles.auth}>
       {header}
       <Card>
-        {auth.enabled && PASSWORD_LOGIN && (
+        {auth.enabled && (
           <div className="row" style={{ marginBottom: 'var(--space-3)' }}>
             <Button variant={mode === 'link' ? 'primary' : 'ghost'} size="sm" onClick={() => setMode('link')}>
               Enlace por correo
@@ -223,7 +223,7 @@ export function LoginPage() {
               Enviarme el enlace
             </Button>
             <p className="muted" style={{ margin: 0, fontSize: '0.85rem' }}>
-              Sin contraseñas: te enviamos un enlace para entrar. Tu progreso sigue guardado en este dispositivo aunque no entres.
+              Sin contraseña: te enviamos un enlace para entrar. Tu progreso sigue guardado en este dispositivo aunque no entres.
             </p>
           </form>
         ) : (

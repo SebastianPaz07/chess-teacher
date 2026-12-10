@@ -11,10 +11,10 @@ import { AVATAR_CHOICES, Avatar } from './components/Avatar';
 import styles from './club.module.css';
 
 /** Primeros pasos: tu nombre y pieza, luego crear un club o unirte con un código. */
-export function ClubOnboarding({ initialCode }: { initialCode?: string }) {
+export function ClubOnboarding({ initialCode, initialError }: { initialCode?: string; initialError?: string }) {
   const status = useClubStore((s) => s.status);
   const profile = useClubStore((s) => s.profile);
-  return status === 'no-profile' || !profile ? <ProfileStep /> : <ClubStep initialCode={initialCode} />;
+  return status === 'no-profile' || !profile ? <ProfileStep /> : <ClubStep initialCode={initialCode} initialError={initialError} />;
 }
 
 function ProfileStep() {
@@ -63,13 +63,13 @@ function ProfileStep() {
   );
 }
 
-function ClubStep({ initialCode }: { initialCode?: string }) {
+function ClubStep({ initialCode, initialError }: { initialCode?: string; initialError?: string }) {
   const navigate = useNavigate();
   const refresh = useClubStore((s) => s.refresh);
   const [clubName, setClubName] = useState('');
   const [code, setCode] = useState(initialCode ?? '');
   const [busy, setBusy] = useState<'create' | 'join' | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(initialError ?? null);
   const canCreate = useClubQuery(() => clubRepo.canCreateClub());
 
   const run = async (kind: 'create' | 'join', fn: () => Promise<unknown>) => {
