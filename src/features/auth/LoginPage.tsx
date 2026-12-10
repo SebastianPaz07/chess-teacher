@@ -166,6 +166,9 @@ export function LoginPage() {
         <Card tone="primary" icon="envelope" title={step === 'sent-confirm' ? 'Confirma tu correo' : 'Revisa tu correo'} subtitle={`Enviamos un enlace a ${email}.`}>
           <div className="stack">
             <p style={{ margin: 0 }}>{text}</p>
+            <p className="muted" style={{ margin: 0 }}>
+              ¿No lo ves? Puede haber llegado a <strong>spam</strong> o correo no deseado: revisa esa carpeta.
+            </p>
             {import.meta.env.DEV && !auth.enabled && clubRepo.isDemo && (
               <>
                 <p className={styles.demo}>
@@ -206,7 +209,7 @@ export function LoginPage() {
       {header}
       <Card>
         {auth.enabled && (
-          <div className="row" style={{ marginBottom: 'var(--space-3)' }}>
+          <div className={styles.modes}>
             <Button variant={mode === 'link' ? 'primary' : 'ghost'} size="sm" onClick={() => setMode('link')}>
               Enlace por correo
             </Button>
