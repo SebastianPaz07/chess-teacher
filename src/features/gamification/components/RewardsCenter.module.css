@@ -4,6 +4,8 @@
 .toast div { display: flex; flex-direction: column; line-height: 1.25; }
 .toast small { color: var(--color-text-muted); font-size: 0.72rem; font-weight: 700; }
 .icon { font-size: 1.4rem; display: inline-flex; }
+.solved { border-color: var(--color-success); }
+.solved .icon { color: var(--color-success); }
 .xp { border-color: var(--color-xp); }
 .xp .icon { color: var(--color-xp); }
 .achievement { border-color: var(--color-accent); }

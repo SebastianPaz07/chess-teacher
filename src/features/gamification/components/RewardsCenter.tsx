@@ -45,7 +45,7 @@ export function RewardsCenter() {
     if (r.kind === 'daily-complete') celebrate('big');
     if (r.kind === 'rating') return; // se muestra en cada feature
     setToasts((t) => [...t.slice(-3), r]);
-    window.setTimeout(() => setToasts((t) => t.filter((x) => x.key !== r.key)), r.kind === 'xp' ? 1800 : 3500);
+    window.setTimeout(() => setToasts((t) => t.filter((x) => x.key !== r.key)), r.kind === 'xp' || r.kind === 'solved' ? 1800 : 3500);
   }, [rewards, shift]);
 
   return (
@@ -93,6 +93,8 @@ export function RewardsCenter() {
 
 function renderToast(t: Toast) {
   switch (t.kind) {
+    case 'solved':
+      return <><span className={styles.icon}><Icon name="trophy" /></span><div><strong>¡Ganaste!</strong>{t.detail && <small>{t.detail}</small>}</div></>;
     case 'xp':
       return <><strong>+{t.amount} XP</strong> <span>{t.reason}</span></>;
     case 'achievement':

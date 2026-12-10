@@ -49,6 +49,12 @@
 .backBtn { display: inline-flex; align-items: center; gap: 4px; min-height: 30px; padding: 0 var(--space-2); border: none; background: transparent; color: var(--color-text-muted); border-radius: var(--radius-pill); font-weight: 700; font-size: 0.78rem; cursor: pointer; }
 .backBtn:hover { color: var(--color-text); background: var(--color-primary-soft); }
 
+/* Ejercicios: sin aire sobrante, para resolver sin hacer scroll */
+.content:has([data-fit]) { padding-top: var(--space-2); padding-bottom: calc(var(--bottom-nav) + var(--space-3) + env(safe-area-inset-bottom)); }
+@media (min-width: 1100px) {
+  .content:has([data-fit]) { padding-top: var(--space-3); padding-bottom: var(--space-3); }
+}
+
 /* Primer arranque: sin menú lateral */
 .bare .sidebar { display: none; }
 

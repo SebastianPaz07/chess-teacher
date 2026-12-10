@@ -1,15 +1,17 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { ChessBoard } from '@/components/chess';
+import { Button } from '@/components/ui';
 import { RichText } from '@/components/ui/RichText';
-import { WinBar } from '@/components/ui/WinBar';
 import type { Step } from '@/content/schema';
 import { sound } from '@/services/sound';
+import { useGameStore } from '@/store/gameStore';
 import type { StepViewProps } from './stepRegistry';
 import { LessonAction } from './LessonAction';
 import styles from './steps.module.css';
 
 export function QuizStepView({ step, onDone, onMistake, onCorrect }: StepViewProps<Extract<Step, { type: 'quiz' }>>) {
+  const notify = useGameStore((s) => s.notify);
   const [wrong, setWrong] = useState<number[]>([]);
   const [solved, setSolved] = useState(false);
 
@@ -18,6 +20,7 @@ export function QuizStepView({ step, onDone, onMistake, onCorrect }: StepViewPro
     if (i === step.answer) {
       setSolved(true);
       sound.correct();
+      notify({ kind: 'solved' });
       if (wrong.length === 0) onCorrect();
     } else {
       setWrong((w) => [...w, i]);
@@ -53,11 +56,13 @@ export function QuizStepView({ step, onDone, onMistake, onCorrect }: StepViewPro
             );
           })}
         </div>
-        {/* Acertaste: la explicación y, fijos abajo, el «Ganaste» y «Continuar» */}
+        {/* Acertaste: la explicación y «Continuar»; el «¡Ganaste!» sale arriba */}
         {solved && step.explanation && <RichText text={step.explanation} />}
         {solved && (
           <LessonAction>
-            <WinBar label="Continuar" onContinue={onDone} />
+            <Button size="lg" block onClick={onDone}>
+              Continuar
+            </Button>
           </LessonAction>
         )}
       </div>

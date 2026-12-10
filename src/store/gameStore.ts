@@ -23,6 +23,8 @@ interface GameStore extends GameState {
   ensureToday: () => void;
   setPlan: (date: string, tasks: DailyTask[], key?: string) => void;
   shiftReward: () => void;
+  /** Aviso que no sale del motor de juego (p. ej. «¡Ganaste!») */
+  notify: (reward: Reward) => void;
 }
 
 let rewardKey = 0;
@@ -74,6 +76,7 @@ export const useGameStore = create<GameStore>()(
 
       setPlan: (date, tasks, key) => set({ plan: { date, tasks, key } }),
       shiftReward: () => set((s) => ({ rewards: s.rewards.slice(1) })),
+      notify: (reward) => set((s) => ({ rewards: [...s.rewards, { ...reward, key: ++rewardKey }] })),
     }),
     {
       name: storeKey('game'),
@@ -85,7 +88,7 @@ export const useGameStore = create<GameStore>()(
         if (version < 2) return { ...s, stats: { ...initialStats, ...(s.stats ?? {}) }, activityLog: s.activityLog ?? {} } as GameState;
         return s as GameState;
       },
-      partialize: ({ rewards: _r, dispatch: _d, ensureToday: _e, setPlan: _s, shiftReward: _sh, addStudySeconds: _a, setWeek: _w, ...rest }) => rest,
+      partialize: ({ rewards: _r, dispatch: _d, ensureToday: _e, setPlan: _s, shiftReward: _sh, notify: _n, addStudySeconds: _a, setWeek: _w, ...rest }) => rest,
     },
   ),
 );
