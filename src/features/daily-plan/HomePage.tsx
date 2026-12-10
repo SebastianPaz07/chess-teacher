@@ -7,17 +7,11 @@ import { getResource } from '@/content/registry';
 import type { Resource } from '@/content/schema';
 import { ClubCard } from '@/features/club/components/ClubCard';
 import { QuestsCard } from '@/features/gamification/components/QuestsCard';
-import { useGameSummary } from '@/features/gamification/hooks/useGameSummary';
 import { ResourceViewer } from '@/features/library/components/ResourceViewer';
 import { NamePrompt } from '@/features/onboarding/NamePrompt';
-import { addDays, todayKey } from '@/lib/date';
-import { coachNote } from '@/services/scheduler/coach';
-import { difficultyStretch, effectiveLevel } from '@/services/scheduler/dailyPlan';
-import { weakTopics } from '@/services/scheduler/progression';
+import { todayKey } from '@/lib/date';
 import { THEMES } from '@/services/scheduler/weekPlan';
 import { useClubStore } from '@/store/clubStore';
-import { useGameStore } from '@/store/gameStore';
-import { useProgressStore } from '@/store/progressStore';
 import { useSettingsStore } from '@/store/settingsStore';
 import { useDailyPlan } from './hooks/useDailyPlan';
 import { useWeekThemes } from './hooks/useWeekThemes';
@@ -41,15 +35,7 @@ export function HomePage() {
   const playerName = useSettingsStore((s) => s.playerName);
   const profileName = useClubStore((s) => s.profile?.name);
   const clubLoading = useClubStore((s) => s.status === 'loading');
-  const trainingDays = useSettingsStore((s) => s.trainingDays);
   const plan = useDailyPlan();
-  const g = useGameSummary();
-  const activityLog = useGameStore((s) => s.activityLog);
-  const stats = useGameStore((s) => s.stats);
-  const rating = useGameStore((s) => s.rating);
-  const mastery = useProgressStore((s) => s.mastery);
-  const placementLevel = useProgressStore((s) => s.placementLevel);
-  const studiedSecs = activityLog?.[todayKey()]?.seconds ?? 0;
   const { themes } = useWeekThemes();
   /** Libro o video abierto dentro de la app */
   const [resource, setResource] = useState<Resource | null>(null);
@@ -66,26 +52,7 @@ export function HomePage() {
   const minutesTotal = plan.tasks.reduce((a, t) => a + t.minutes, 0);
   const allDone = plan.ready && plan.total > 0 && plan.done === plan.total;
   const videoMinutes = plan.tasks.reduce((a, t) => a + (t.kind === 'lesson' ? t.videoMinutes : 0), 0);
-  const studied = Math.round(studiedSecs / 60);
-
   const today = todayKey();
-  const week = Array.from({ length: 7 }, (_, i) => Math.round((activityLog?.[addDays(today, i - 6)]?.seconds ?? 0) / 60));
-  const coach = coachNote({
-    level: effectiveLevel({ lessons: {}, mastery, placementLevel }, rating),
-    rating,
-    stretch: difficultyStretch(stats.puzzlesSolved, stats.puzzlesAttempted),
-    solved: stats.puzzlesSolved,
-    attempted: stats.puzzlesAttempted,
-    weak: weakTopics({ lessons: {}, mastery, placementLevel }),
-    streak: g.streak,
-    dailyMinutes: plan.dailyMinutes,
-    studiedToday: studied,
-    stepsDone: plan.done,
-    stepsTotal: plan.total,
-    restDay: plan.restDay,
-    week,
-    trainingDaysPerWeek: trainingDays.length || 7,
-  });
 
   return (
     <div className={styles.page}>
@@ -201,24 +168,6 @@ export function HomePage() {
             <Button to="/semana" variant="secondary" icon="calendar" block>
               Ver mi plan completo
             </Button>
-          </section>
-
-          <section aria-labelledby="coach-title" className={styles.coach}>
-            <h2 id="coach-title" className={styles.coachTitle}>
-              Tu entrenador personal
-            </h2>
-            <p className={styles.coachHead}>{coach.headline}</p>
-            <ul className={styles.coachList}>
-              {coach.points.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
-            <div className={styles.goal}>
-              <span>
-                Meta: <strong>{coach.goal.target}</strong> de rating · te faltan {coach.goal.missing}
-              </span>
-              <ProgressBar value={coach.goal.progress} height={6} color="var(--color-primary)" />
-            </div>
           </section>
 
           {plan.extras.length > 0 && (

@@ -88,11 +88,8 @@
 .timeNote { margin: 0; font-size: 0.8rem; color: var(--color-text-muted); text-align: center; }
 
 /* Entrenador */
-.coach, .free { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); }
+.free { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); }
 .coachTitle { margin: 0; font-size: 1.1rem; }
-.coachHead { margin: 0; font-family: var(--font-display); font-size: 1.05rem; line-height: 1.35; }
-.coachList { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 4px; font-size: 0.88rem; color: var(--color-text-muted); line-height: 1.45; }
-.goal { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; margin-top: var(--space-1); }
 
 /* Ratos libres */
 .freeList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
