@@ -29,6 +29,7 @@ export function AppShell() {
   useEffect(() => {
     import('@/store/clubStore').then((m) => m.useClubStore.getState().init());
     import('@/store/authStore').then((m) => m.useAuthStore.getState().init());
+    import('@/services/account/cloudSync').then((m) => m.startAccountSync());
   }, []);
 
   // Cada pantalla empieza desde arriba

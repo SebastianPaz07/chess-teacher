@@ -5,6 +5,7 @@ import { Icon } from '@/components/ui/Icon';
 import { AVATAR_CHOICES } from '@/features/club/components/Avatar';
 import { RatingInfoModal } from '@/features/gamification/components/RatingInfoModal';
 import { useGameSummary } from '@/features/gamification/hooks/useGameSummary';
+import { signOutAndClear } from '@/services/account/cloudSync';
 import { clubRepo } from '@/services/club';
 import { ACHIEVEMENTS } from '@/services/game/achievements';
 import { useAuthStore } from '@/store/authStore';
@@ -32,8 +33,14 @@ export function ProfilePage() {
     await useClubStore.getState().refresh();
   };
 
+  const [logoutError, setLogoutError] = useState<string | null>(null);
   const logout = async () => {
-    await useAuthStore.getState().signOut();
+    setLogoutError(null);
+    try {
+      await signOutAndClear();
+    } catch (e) {
+      return setLogoutError((e as Error).message);
+    }
     if (clubRepo.isDemo) await clubRepo.signOut();
     await useClubStore.getState().refresh();
   };
@@ -107,6 +114,7 @@ export function ProfilePage() {
           Cerrar sesión
         </Button>
       )}
+      {logoutError && <p style={{ margin: 0, color: 'var(--color-danger)' }}>{logoutError}</p>}
       <RatingInfoModal open={ratingOpen} onClose={() => setRatingOpen(false)} />
     </div>
   );

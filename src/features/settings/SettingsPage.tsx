@@ -8,8 +8,8 @@ import { useProgressStore } from '@/store/progressStore';
 import { useSettingsStore, type ThemeMode } from '@/store/settingsStore';
 import { InviteButton } from '@/features/club/components/InviteButton';
 import { clubRepo } from '@/services/club';
+import { signOutAndClear } from '@/services/account/cloudSync';
 import { useClubStore } from '@/store/clubStore';
-import { useAuthStore } from '@/store/authStore';
 import { formatDays } from '@/features/onboarding/days';
 import styles from './SettingsPage.module.css';
 
@@ -77,7 +77,7 @@ export function SettingsPage() {
                 <span className={styles.lineLabel}>Sesión iniciada</span>
                 <strong className={styles.lineValue}>{club.session.email}</strong>
               </div>
-              <Button variant="secondary" size="sm" icon="sign-out" onClick={() => useAuthStore.getState().signOut().then(() => clubRepo.signOut()).then(club.refresh)}>
+              <Button variant="secondary" size="sm" icon="sign-out" onClick={() => signOutAndClear().then(() => clubRepo.signOut()).then(club.refresh).catch((e: Error) => setMsg(e.message))}>
                 Cerrar sesión
               </Button>
             </div>
@@ -150,7 +150,7 @@ export function SettingsPage() {
           </select>
         </label>
       </Card>
-      <Card title="Tus datos" icon="notebook" subtitle="El progreso se guarda en este navegador (localStorage).">
+      <Card title="Tus datos" icon="notebook" subtitle={club.session ? 'Tu progreso se guarda en tu cuenta. Al cerrar sesión se quita de este navegador.' : 'Sin sesión, el progreso se guarda solo en este navegador.'}>
         <div className="row">
           <Button variant="secondary" onClick={download}>
             Exportar progreso

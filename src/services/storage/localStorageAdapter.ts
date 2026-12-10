@@ -3,6 +3,12 @@ import { STORAGE_PREFIX, type StorageAdapter } from './StorageAdapter';
 
 const memory = new Map<string, string>();
 
+let frozen = false;
+/** Antes de recargar: que lo que sigue en memoria no pise lo recién cambiado */
+export const freezeStorage = () => {
+  frozen = true;
+};
+
 /** localStorage con respaldo en memoria (modo privado / tests). */
 export const localStorageAdapter: StorageAdapter = {
   getItem(key) {
@@ -13,6 +19,7 @@ export const localStorageAdapter: StorageAdapter = {
     }
   },
   setItem(key, value) {
+    if (frozen) return;
     try {
       window.localStorage.setItem(key, value);
     } catch {
@@ -20,6 +27,7 @@ export const localStorageAdapter: StorageAdapter = {
     }
   },
   removeItem(key) {
+    if (frozen) return;
     try {
       window.localStorage.removeItem(key);
     } catch {

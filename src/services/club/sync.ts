@@ -1,4 +1,5 @@
 import { modules } from '@/content/registry';
+import { canPublish } from '@/services/account/cloudSync';
 import { now, todayKey } from '@/lib/date';
 import { onGameEvent, useGameStore } from '@/store/gameStore';
 import { useProgressStore } from '@/store/progressStore';
@@ -10,6 +11,7 @@ let started = false;
 
 /** Publica ya mismo mi progreso al club (también se llama tras iniciar sesión). */
 export function publishNow() {
+  if (!canPublish()) return Promise.resolve();
   const g = useGameStore.getState();
   const p = useProgressStore.getState();
   return clubRepo
