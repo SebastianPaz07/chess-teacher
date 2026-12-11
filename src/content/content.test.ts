@@ -68,6 +68,17 @@ describe('contenido', () => {
     for (const o of allOpenings) o.lines.forEach((l) => play('start', l.moves, `${o.id}: ${l.name}`));
   });
 
+  it('cada variante explica por qué se juega y comenta sus jugadas clave', () => {
+    for (const o of allOpenings)
+      for (const l of o.lines) {
+        const label = `${o.id}: ${l.name}`;
+        expect((l.idea ?? '').length, `${label}: falta la idea`).toBeGreaterThanOrEqual(60);
+        const plies = Object.keys(l.notes).map(Number);
+        expect(plies.length, `${label}: pocas notas`).toBeGreaterThanOrEqual(3);
+        for (const p of plies) expect(p, `${label}: nota fuera de la línea`).toBeLessThanOrEqual(l.moves.length);
+      }
+  });
+
   it('partidas clásicas son legales', () => {
     for (const g of allGames) {
       const c = play('start', g.moves, g.id);

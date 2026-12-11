@@ -17,6 +17,7 @@
     "lines": [
       {
         "name": "Giuoco Piano con c3 y d3",
+        "idea": "Plan lento y sólido (el «Pianissimo»). Las blancas no buscan ganar material ya: preparan c3 y d3 para mantener un centro firme, enrocar y maniobrar después (Cbd2-f1-g3, h3, a4). Es mejorar la posición poco a poco, sin amenazas inmediatas.",
         "moves": [
           "e4",
           "e5",
@@ -31,15 +32,18 @@
           "O-O",
           "O-O"
         ],
+        "group": "Giuoco Piano",
         "notes": {
-          "5": "3.Ac4: la Italiana.",
-          "7": "4.c3 prepara d4 o d3 con juego tranquilo.",
-          "9": "5.d3: el Pianissimo, muy popular hoy."
-        },
-        "group": "Giuoco Piano"
+          "5": "3.Ac4 desarrolla el alfil apuntando a f7, el punto más débil del bando negro (solo lo defiende el rey). Es una amenaza latente.",
+          "6": "3...Ac5: las negras responden con el mismo plan y apuntan a f2.",
+          "7": "4.c3 prepara d4: si las negras no hacen nada, las blancas se quedan con el centro. También controla b4 y d4.",
+          "9": "5.d3 abandona d4 inmediato: refuerza e4, abre la diagonal del alfil de c1 y deja un esquema sólido.",
+          "11": "6.O-O: rey a salvo y torre lista para e1. Mejora de posición, sin amenazas."
+        }
       },
       {
         "name": "Dos Caballos: 4.Cg5",
+        "idea": "Línea de ataque. Las blancas atacan f7 con dos piezas a la vez (alfil y caballo). Las negras responden con ...d5, que contraataca el centro; a cambio de un peón, las blancas ceden la iniciativa. La partida se vuelve táctica.",
         "moves": [
           "e4",
           "e5",
@@ -61,16 +65,19 @@
           "e4",
           "Ne5"
         ],
+        "group": "Dos Caballos",
         "notes": {
-          "7": "4.Cg5 ataca f7 de inmediato.",
-          "8": "4...d5! es la mejor defensa.",
-          "10": "5...Ca5: las negras sacrifican un peón por iniciativa."
-        },
-        "group": "Dos Caballos"
+          "7": "4.Cg5 duplica el ataque sobre f7 (alfil + caballo). Amenaza 5.Cxf7 o 5.Axf7+: es una amenaza real, no solo de desarrollo.",
+          "8": "4...d5! es la defensa precisa: tapa la diagonal del alfil y abre el centro.",
+          "10": "5...Ca5 (mejor que 5...Cxd5?) ataca el alfil de c4 y evita el peligroso 6.Cxf7. Las negras sacrifican un peón por iniciativa.",
+          "11": "6.Ab5+: las blancas retiran el alfil con jaque y ganan tiempo.",
+          "18": "9...e4 expulsa al caballo de f3 y gana espacio: compensación por el peón."
+        }
       },
       {
         "name": "Pianissimo con a4",
         "group": "Giuoco Piano",
+        "idea": "Versión paciente del Pianissimo. Casi todas son jugadas de mejora: a4 frena ...b5 y gana espacio, h3 quita ...Ag4 y el caballo de dama viaja a g3 vía d2-f1. La amenaza real (d4 o Cf5) llega más tarde.",
         "moves": [
           "e4",
           "e5",
@@ -95,13 +102,17 @@
           "Nf1"
         ],
         "notes": {
-          "13": "a4 gana espacio en el flanco de dama y frena ...b5.",
+          "13": "7.a4 frena ...b5, que atacaría el alfil, y gana espacio en el flanco de dama.",
+          "14": "7...Aa7: las negras guardan el alfil de la presión de d4.",
+          "17": "9.h3 quita la casilla g4 al alfil negro: evita la clavada sobre el caballo de f3.",
+          "19": "10.Cbd2 desarrolla el caballo de dama con rumbo a f1.",
           "21": "El caballo va rumbo a g3: maniobra típica de la Italiana lenta."
         }
       },
       {
         "name": "Ataque central 5.d4",
         "group": "Giuoco Piano",
+        "idea": "Las blancas buscan el centro ya: d4 abre líneas para sus piezas y deja el alfil de c4 muy activo. Tras el jaque y los cambios, las negras equilibran con ...d5. Resultado típico: peón aislado en d4 para las blancas, con piezas activas como compensación.",
         "moves": [
           "e4",
           "e5",
@@ -129,14 +140,18 @@
           "c6"
         ],
         "notes": {
-          "9": "Las blancas rompen el centro de inmediato.",
-          "16": "...d5 es la reacción correcta: golpea el centro blanco.",
+          "9": "5.d4 ataca e5 y abre el centro; c3 apoya el avance.",
+          "12": "6...Ab4+: jaque que gana tiempo e impide que las blancas consoliden el centro.",
+          "13": "7.Ad2 es la solución tranquila; la alternativa 7.Cc3 es el Ataque Møller (siguiente línea).",
+          "16": "8...d5 es la reacción correcta: golpea el centro blanco y libera las piezas negras.",
+          "19": "10.Db3 presiona d5 y b7 a la vez: busca una pequeña ventaja.",
           "24": "Peón aislado en d4 contra un bloqueo sólido en d5."
         }
       },
       {
         "name": "Ataque Møller",
         "group": "Giuoco Piano",
+        "idea": "La línea más afilada. Las blancas sacrifican un peón (e4) a cambio de desarrollo, iniciativa y ataque al rey. Buscan amenazas rápidas por la columna e y con d5. Las negras deben conocer la defensa exacta ...Af6.",
         "moves": [
           "e4",
           "e5",
@@ -166,7 +181,10 @@
           "O-O"
         ],
         "notes": {
-          "17": "d5 sacrifica material a cambio de iniciativa.",
+          "13": "7.Cc3 no retira el alfil: ofrece el peón e4 a cambio de desarrollo y ataque.",
+          "14": "7...Cxe4: las negras aceptan el peón; si no, quedan pasivas.",
+          "15": "8.O-O: las blancas no recuperan el peón enseguida; ganan tiempo para atacar la columna e.",
+          "17": "9.d5 ataca el caballo de c6 y abre la diagonal del alfil de c4: sacrifica material a cambio de iniciativa.",
           "18": "La retirada a f6 es la defensa clave.",
           "26": "Posición crítica: calcula 14.Cxh7 en tu tablero."
         }
@@ -174,6 +192,7 @@
       {
         "name": "Evans aceptado",
         "group": "Gambito Evans",
+        "idea": "Gambito. Las blancas entregan el peón b a cambio de tiempo: b4 desvía el alfil, c3 y d4 construyen un gran centro y el alfil queda apuntando a f7. Es desarrollo y ataque a cambio de material; las negras deben defenderse con precisión o devolver el peón.",
         "moves": [
           "e4",
           "e5",
@@ -195,13 +214,17 @@
           "Nxd5"
         ],
         "notes": {
-          "7": "El Gambito Evans entrega un peón para dominar el centro con tiempo.",
+          "7": "4.b4!? ofrece un peón para ganar tiempo: si ...Axb4, c3 atacará el alfil y d4 formará un gran centro.",
+          "9": "5.c3 ataca el alfil de b4 (gana tiempo) y prepara d4.",
+          "11": "6.d4: el gran centro blanco. Las blancas pagan el peón con desarrollo.",
+          "13": "7.O-O: rey a salvo antes de abrir más el centro; compensación en piezas activas.",
           "16": "Devolver el golpe central con ...d5 libera a las negras."
         }
       },
       {
         "name": "Evans rehusado",
         "group": "Gambito Evans",
+        "idea": "Las negras rechazan el peón: retiran el alfil a b6 y quedan sólidas. Las blancas amenazan a5 para expulsar al alfil, y juegan por desarrollo y centro (a4, Cc3, Cd5). Plan negro: devolver el tiempo perdido con ...Cf6 y ...Cd4.",
         "moves": [
           "e4",
           "e5",
@@ -221,13 +244,16 @@
           "Nd4"
         ],
         "notes": {
-          "8": "Rechazar el gambito es sólido y práctico.",
-          "13": "El salto a d5 busca presionar b6 y f6."
+          "8": "4...Ab6: rechazar el gambito es sólido y práctico.",
+          "9": "5.a4 amenaza a5 para atacar el alfil de b6.",
+          "13": "7.Cd5 busca presionar b6 y f6.",
+          "16": "8...Cd4 centraliza el caballo y ataca f3 y c2: las negras equilibran."
         }
       },
       {
         "name": "Moderna 4.d3",
         "group": "Dos Caballos",
+        "idea": "Ruta tranquila. Las blancas evitan las líneas de ataque (Cg5) y juegan d3, enroque y Te1 para apoyar e4. Es un plan posicional: espacio con a4, alfil seguro en a2 y luego c3 con d4. No amenaza nada inmediato; mejora la posición.",
         "moves": [
           "e4",
           "e5",
@@ -249,13 +275,18 @@
           "Nc6"
         ],
         "notes": {
-          "7": "4.d3 evita complicaciones y mantiene la tensión.",
-          "15": "El alfil se esconde en a2 sin perder la diagonal."
+          "7": "4.d3 apoya e4, abre el alfil de c1 y mantiene la tensión sin complicaciones.",
+          "11": "6.Te1 protege e4 y prepara c3 y d4.",
+          "13": "7.a4 evita ...b5, que atacaría el alfil.",
+          "14": "7...Ca5 ataca el alfil de c4 para cambiarlo o forzar su retirada.",
+          "15": "El alfil se esconde en a2 sin perder la diagonal hacia f7.",
+          "17": "9.c3 prepara d4 para tomar el centro."
         }
       },
       {
         "name": "Ataque Fegatello",
         "group": "Dos Caballos",
+        "idea": "Ataque Fegatello («hígado frito»): las blancas sacrifican un caballo para arrastrar el rey negro al centro y atacarlo con todas las piezas. Es táctica pura. Las negras pueden defenderse con precisión, por eso es más un arma sorpresa que una línea teórica.",
         "moves": [
           "e4",
           "e5",
@@ -278,14 +309,18 @@
           "d4"
         ],
         "notes": {
-          "10": "...Cxd5 es arriesgado: por eso se prefiere 5...Ca5.",
-          "11": "Sacrificio de caballo para sacar al rey negro.",
+          "10": "5...Cxd5 acepta el reto. Por eso se prefiere 5...Ca5, que evita todo esto.",
+          "11": "6.Cxf7!? sacrifica el caballo para sacar al rey de su refugio.",
+          "13": "7.Df3+ gana tiempo con jaque y ataca d5 y f7.",
+          "14": "El rey negro queda en el centro: ese es el objetivo del sacrificio.",
+          "15": "8.Cc3 ataca el caballo de d5 y suma otra pieza al ataque.",
           "19": "Todas las piezas blancas apuntan al rey en el centro."
         }
       },
       {
         "name": "Contraataque Traxler",
         "group": "Dos Caballos",
+        "idea": "Contraataque Traxler: las negras ignoran la amenaza sobre f7 y atacan f2 con ...Ac5, buscando caos táctico. La respuesta tranquila de las blancas es Axf7+ y Ad5, que deja un peón de ventaja y posición sólida.",
         "moves": [
           "e4",
           "e5",
@@ -303,13 +338,16 @@
           "d6"
         ],
         "notes": {
-          "8": "Las negras ignoran f7 y contraatacan sobre f2.",
-          "9": "Capturar con el alfil es la forma tranquila de castigarlo."
+          "8": "4...Ac5: las negras no defienden f7 y amenazan ...Axf2+. Es una idea táctica arriesgada.",
+          "9": "5.Axf7+ gana un peón y deja al rey negro sin enroque: la forma tranquila de castigarlo.",
+          "11": "6.Ad5 retira el alfil ganando tiempo y mantiene el peón extra.",
+          "13": "7.O-O: rey seguro y peón de ventaja."
         }
       },
       {
         "name": "Defensa Húngara 3...Ae7",
         "group": "Otras respuestas",
+        "idea": "Respuesta pasiva pero sólida: con ...Ae7 las negras evitan complicaciones y aceptan menos espacio. Las blancas lo aprovechan con d4 y d5, ganando espacio y atacando el caballo de c6. Plan blanco: ventaja de espacio.",
         "moves": [
           "e4",
           "e5",
@@ -328,7 +366,9 @@
         ],
         "notes": {
           "6": "Respuesta pasiva pero sólida.",
-          "9": "Con d5 las blancas ganan espacio."
+          "7": "4.d4 toma el centro: ...Ae7 no presiona ni e4 ni d4.",
+          "9": "5.d5 gana espacio y ataca el caballo, que debe retirarse a b8 (pierde tiempo).",
+          "13": "7.c4: más espacio. Es la ventaja clásica de espacio."
         }
       }
     ]
@@ -351,6 +391,7 @@
     "lines": [
       {
         "name": "Variante clásica 4...Ac5",
+        "idea": "Las blancas abren el centro con d4 y, tras recuperar el peón, desarrollan con Ae3 para defender el caballo de d4 sin perder tiempo. El plan típico es c3 y Ac4 para tener un desarrollo armónico y un centro sano; las negras buscan actividad con el alfil de c5 y la dama, pero deben cuidar que Df6 no quede expuesta a Cd5 o Cb5.",
         "moves": [
           "e4",
           "e5",
@@ -366,15 +407,18 @@
           "Nge7",
           "Bc4"
         ],
+        "group": "Clásica 4...Ac5",
         "notes": {
-          "5": "3.d4: la Escocesa.",
-          "8": "4...Ac5 presiona el caballo de d4.",
-          "9": "5.Ae3 lo defiende y desarrolla."
-        },
-        "group": "Clásica 4...Ac5"
+          "5": "3.d4 rompe el centro negro de inmediato: si las negras capturan, las blancas recuperan el peón con tiempo y obtienen espacio.",
+          "7": "4.Cxd4 recupera el peón y deja un caballo muy activo en el centro, pero que las negras pueden atacar.",
+          "8": "4...Ac5 presiona el caballo de d4 y apunta a f2; es la forma más natural de ganar tiempo.",
+          "9": "5.Ae3 defiende el caballo y desarrolla una pieza, de modo que ...Axd4 no gana nada claro.",
+          "11": "6.c3 refuerza d4, da una casilla de retirada a la dama y prepara Ac4 o Cd2 con un centro sólido."
+        }
       },
       {
         "name": "Variante Mieses 4...Cf6",
+        "idea": "Con 4...Cf6 las negras atacan e4 y buscan simplificar. Las blancas cambian en c6 y avanzan e5 para ganar espacio y ganar un tiempo contra el caballo, a cambio de una estructura negra con peones doblados en c. Las blancas buscan iniciativa y dominio del centro; las negras, jugar contra el peón de e5 y usar la columna b abierta.",
         "moves": [
           "e4",
           "e5",
@@ -392,15 +436,19 @@
           "Nd5",
           "c4"
         ],
+        "group": "Con 4...Cf6",
         "notes": {
-          "9": "5.Cxc6 y 6.e5: las blancas ganan espacio.",
-          "15": "8.c4 expulsa al caballo de d5."
-        },
-        "group": "Con 4...Cf6"
+          "9": "5.Cxc6 elimina el caballo activo de las negras y les dobla los peones de la columna c si recapturan con el peón b.",
+          "10": "5...bxc6 es la recaptura habitual: abre la columna b para las negras a cambio de un peón de c6 débil.",
+          "11": "6.e5 ataca la dama o el caballo de f6 y gana espacio; el peón avanzado debe ser defendido después.",
+          "12": "6...De7 pone la dama en e7 para presionar e5 y evitar perder el caballo de f6 sin compensación.",
+          "15": "8.c4 expulsa al caballo de d5 y toma espacio en el centro; las blancas quedan algo mejor por su control de casillas centrales."
+        }
       },
       {
         "name": "5.Cxc6 con 5...Df6",
         "group": "Clásica 4...Ac5",
+        "idea": "En vez de recuperar el peón con el caballo, las blancas cambian en c6 y las negras aprovechan con Df6, que amenaza a la vez el mate en f2 y la captura en c6. Las blancas defienden con Dd2 y después buscan el cambio de damas, aprovechando la estructura negra con peones doblados en c y el alfil de dama negro estorbado.",
         "moves": [
           "e4",
           "e5",
@@ -420,13 +468,17 @@
           "Be6"
         ],
         "notes": {
-          "10": "...Df6 amenaza mate en f2 antes de recuperar la pieza.",
-          "15": "Cambiar damas alivia la presión negra."
+          "9": "5.Cxc6 elimina un defensor del centro negro y ataca la estructura, pero cede el peón de d4 momentáneamente.",
+          "10": "5...Df6 amenaza Dxf2# y Dxc6+; obliga a las blancas a defender con precisión.",
+          "11": "6.Dd2 defiende f2 y a la vez vigila c3 y d4; después las blancas recuperan material con calma.",
+          "13": "7.Cc3 desarrolla otra pieza y activa el caballo para jugar Cd5 o Cb5 contra la dama negra.",
+          "15": "8.Df4 propone el cambio de damas, que alivia la presión sobre f2 y deja a las blancas con mejor desarrollo."
         }
       },
       {
         "name": "5.Cb3",
         "group": "Clásica 4...Ac5",
+        "idea": "Con 5.Cb3 las blancas retiran el caballo para ganar un tiempo contra el alfil y mantener el control del centro. Su plan es a4 para expulsar al alfil de b6 y ocupar d5 con un caballo muy fuerte. Las negras tienen una posición sólida, pero algo pasiva; deben cuidar la ventaja de espacio blanca.",
         "moves": [
           "e4",
           "e5",
@@ -453,13 +505,17 @@
           "O-O"
         ],
         "notes": {
-          "9": "Retirada que gana un tiempo sobre el alfil.",
-          "15": "El caballo en d5 es la pieza estrella."
+          "9": "5.Cb3 retira el caballo para que no pueda ser cambiado por el alfil y gana un tiempo al atacar el alfil de c5.",
+          "10": "5...Ab6 mantiene el alfil en la diagonal, pero queda expuesto a a4-a5.",
+          "11": "6.a4 amenaza a5 para atrapar o forzar al alfil a cambiarse; gana espacio en el flanco de dama.",
+          "13": "7.Cc3 desarrolla y prepara Cd5, la casilla central más activa para las blancas.",
+          "15": "8.Cd5 coloca el caballo en una casilla dominante; solo se puede expulsar con ...c6 y las negras no tienen tiempo."
         }
       },
       {
         "name": "Mieses con 8...Aa6",
         "group": "Con 4...Cf6",
+        "idea": "Continuación de la Mieses en la que las negras atacan la cabeza de la cadena blanca. Con ...Aa6 clavan el peón de c4 contra la dama e2 y se preparan para enrocar largo y lanzar ...f6. Las blancas buscan estabilizarse con b3, g3 y Ab2 para presionar la gran diagonal; las negras, abrir líneas con su ventaja de desarrollo.",
         "moves": [
           "e4",
           "e5",
@@ -485,13 +541,17 @@
           "f6"
         ],
         "notes": {
-          "16": "...Aa6 clava el peón de c4.",
-          "22": "...f6 ataca la cabeza de puente en e5."
+          "14": "7...Cd5 centraliza el caballo y ataca e3, c3 y b4; es la maniobra típica de las negras tras la Mieses.",
+          "15": "8.c4 expulsa al caballo, pero debilita la casilla d4 y el peón de c4 pasa a ser un objetivo.",
+          "16": "8...Aa6 clava el peón de c4 contra la dama de e2, así que las blancas no pueden jugarlo sin consecuencias.",
+          "17": "9.b3 defiende el peón de c4 y prepara el fianchetto del alfil con Ab2.",
+          "22": "11...f6 ataca la cabeza de cadena en e5 para abrir la posición con las negras mejor desarrolladas."
         }
       },
       {
         "name": "5.Cc3 (Cuatro Caballos)",
         "group": "Con 4...Cf6",
+        "idea": "Las blancas desarrollan el caballo en c3 en lugar de capturar en c6, llegando a una posición tipo Cuatro Caballos con peón en d4 cambiado. Las negras clavan con ...Ab4, y las blancas cambian en c6 y desarrollan con Ad3 y enroque. El resultado es una estructura equilibrada en la que las negras tienen un buen centro de peones y las blancas más actividad de piezas.",
         "moves": [
           "e4",
           "e5",
@@ -515,13 +575,17 @@
           "c6"
         ],
         "notes": {
-          "10": "...Ab4 clava el caballo y presiona e4.",
-          "20": "Centro de peones sólido para las negras."
+          "9": "5.Cc3 desarrolla una pieza y presiona e4/d5 sin comprometer la estructura.",
+          "10": "5...Ab4 clava el caballo de c3 y aumenta la presión sobre e4.",
+          "11": "6.Cxc6 elimina un defensor del centro negro antes de que se complique la clavada.",
+          "14": "7...d5 abre el centro y libera el juego de piezas; es la respuesta natural de las negras.",
+          "19": "10.Ag5 clava el caballo de f6 y aumenta la presión sobre la defensa del rey negro."
         }
       },
       {
         "name": "Ataque Steinitz",
         "group": "4...Dh4",
+        "idea": "Las negras sacan la dama muy pronto con ...Dh4, atacando e4 y buscando provocar errores. Las blancas responden con un desarrollo natural (Cc3) y Cb5, que amenaza Cxc7+ con ventaja. Si las negras ganan el peón con ...Dxe4, deben pagar con su seguridad del rey; las blancas buscan atacar con ventaja de desarrollo.",
         "moves": [
           "e4",
           "e5",
@@ -542,14 +606,17 @@
           "O-O"
         ],
         "notes": {
-          "8": "La dama sale pronto a cazar el peón de e4.",
-          "16": "Las negras ganan un peón pero pierden el enroque.",
-          "17": "Compensación: desarrollo y rey negro expuesto."
+          "8": "4...Dh4 ataca e4 y amenaza ...Dxe4+, pero saca la dama pronto y da tiempo de desarrollo a las blancas.",
+          "9": "5.Cc3 defiende e4 y desarrolla una pieza con tempo.",
+          "12": "6...Dxe4 gana el peón, pero deja la dama expuesta y retrasa el desarrollo negro.",
+          "13": "7.Cb5 amenaza Cxc7+ con ataque doble sobre rey y torre; es la idea táctica de la línea.",
+          "17": "9.O-O pone el rey blanco a salvo mientras el negro, tras 8...Rd8 forzado para evitar perder material, ya no puede enrocar; las blancas tienen compensación por desarrollo."
         }
       },
       {
         "name": "Gambito Escocés 4.Ac4",
         "group": "Gambitos",
+        "idea": "En el Gambito Escocés las blancas no recuperan el peón en seguida: desarrollan el alfil a c4 buscando presión sobre f7 y ventaja de desarrollo. Las negras tienen que elegir entre defender el peón extra o contraatacar el centro. La respuesta ...Cf6 seguida de ...d5 es la más consistente; las blancas buscan recuperar el peón con buen juego de piezas.",
         "moves": [
           "e4",
           "e5",
@@ -571,13 +638,17 @@
           "Bc5"
         ],
         "notes": {
-          "7": "En vez de recuperar, las blancas desarrollan.",
-          "10": "La contrajugada ...d5 es la respuesta modelo."
+          "7": "4.Ac4 desarrolla con presión sobre f7 sin recuperar de inmediato el peón: se juega por desarrollo.",
+          "8": "4...Cf6 ataca e4 y mantiene al alfil blanco a raya.",
+          "9": "5.e5 ataca el caballo de f6 y gana espacio; obliga a las negras a decidir la respuesta.",
+          "10": "5...d5 es la contrajugada: ataca el alfil de c4 y el peón de e5, abriendo el centro.",
+          "13": "7.Cxd4 recupera el peón con buen juego y un caballo central muy activo."
         }
       },
       {
         "name": "Gambito Göring",
         "group": "Gambitos",
+        "idea": "En el Gambito Göring las blancas sacrifican un peón con c3 para obtener un gran centro y rápido desarrollo. Si las negras aceptan, las blancas siguen con Cxc3 y Ac4 para presionar f7 y el centro. Si las negras aceptan sin cuidado, quedan expuestas a ataques; si juegan ...d5, devuelven el peón para neutralizar la iniciativa.",
         "moves": [
           "e4",
           "e5",
@@ -596,12 +667,17 @@
           "bxc3"
         ],
         "notes": {
-          "7": "Se ofrece un peón para abrir líneas rápidamente."
+          "7": "4.c3 ofrece un peón para abrir la posición y ganar tiempo de desarrollo.",
+          "8": "4...dxc3 acepta el gambito; es la respuesta principal, aunque las blancas obtienen compensación.",
+          "9": "5.Cxc3 recupera la presencia en el centro y desarrolla una pieza con ataque.",
+          "11": "6.Ac4 apunta a f7 y mantiene la presión sobre el flanco de rey negro.",
+          "13": "7.O-O pone al rey a salvo y deja la torre lista para e1, ya que las blancas tienen ventaja de desarrollo."
         }
       },
       {
         "name": "3...d6",
         "group": "Otras respuestas",
+        "idea": "Con 3...d6 las negras defienden el peón de e5 en vez de capturar. Las blancas cambian en e5 y, tras el cambio de damas, quedan con un final ligeramente mejor por la posición del rey negro. Las negras evitan perder el peón pero ceden el derecho a enrocar, y su estructura de peones queda algo dañada tras ...fxe6.",
         "moves": [
           "e4",
           "e5",
@@ -621,7 +697,11 @@
           "fxe6"
         ],
         "notes": {
-          "12": "El cambio de damas deja al rey negro en el centro, con un final ligeramente favorable a las blancas."
+          "7": "4.dxe5 abre la posición y obliga a las negras a decidir cómo recuperar el peón.",
+          "8": "4...Cxe5 recupera el peón con el caballo, que queda muy activo en el centro.",
+          "9": "5.Cxe5 simplifica la posición y prepara el cambio de damas para dañar la estructura negra.",
+          "11": "6.Dxd8+ cambia las damas y fuerza al rey negro a recapturar, perdiendo el derecho a enrocar.",
+          "15": "8.Axe6 obliga a las negras a recapturar y dobla los peones de e, dejando una estructura algo peor."
         }
       }
     ]
@@ -644,6 +724,7 @@
     "lines": [
       {
         "name": "Variante española simétrica",
+        "idea": "Las blancas clavan el caballo de c6 con 4.Ab5 y las negras responden con la clavada simétrica ...Ab4. Es una posición equilibrada y sólida: nadie busca una amenaza inmediata, el plan es enrocar, jugar d3 y desarrollar el alfil de c1 para aumentar la presión sobre c6 y f6.",
         "moves": [
           "e4",
           "e5",
@@ -659,15 +740,19 @@
           "d6",
           "Bg5"
         ],
+        "group": "Española 4.Ab5",
         "notes": {
-          "7": "4.Ab5: la española de los cuatro caballos.",
-          "13": "7.Ag5 clava el caballo de f6."
-        },
-        "group": "Española 4.Ab5"
+          "7": "4.Ab5 clava el caballo de c6, que defiende e5. Presiona el centro negro sin comprometer el propio.",
+          "8": "4...Ab4 copia la clavada sobre Cc3, que defiende e4. Mantiene la simetría y evita que las blancas lleven la iniciativa.",
+          "9": "5.O-O pone el rey a salvo; las negras harán lo mismo, ya que ninguna clavada es todavía una amenaza real.",
+          "11": "6.d3 refuerza e4 y abre la diagonal del alfil de c1 hacia g5, en lugar de jugar el más agudo 6.Cd5.",
+          "13": "7.Ag5 clava el caballo de f6 contra la dama, aumentando la presión sobre el centro y sobre el caballo de c6."
+        }
       },
       {
         "name": "Simétrica con 7.Ag5",
         "group": "Española 4.Ab5",
+        "idea": "En esta continuación simétrica las blancas aprovechan la clavada 7.Ag5 para forzar cambios que dañan la estructura negra. Tras ...Axc3 y bxc3 las blancas tienen peones doblados en c, pero ganan el par de alfiles y buscan avanzar d4 con ventaja de espacio; las negras deben vigilar la clavada y el centro.",
         "moves": [
           "e4",
           "e5",
@@ -692,13 +777,18 @@
           "Bc1"
         ],
         "notes": {
-          "14": "Romper la simetría capturando en c3.",
-          "18": "Maniobra Metger: el caballo va a e6."
+          "13": "7.Ag5 clava el caballo de f6: amenaza con cargar sobre f6 y debilitar la defensa de e5 y del rey.",
+          "14": "7...Axc3 elimina el caballo de c3 y obliga a las blancas a recapturar, cambiando la estructura.",
+          "16": "8...De7 libera la clavada indirectamente y prepara el desarrollo del resto de piezas negras.",
+          "18": "9...Cd8 reagrupa el caballo hacia e6, para que ataque al alfil de g5 y se aleje de la clavada de b5.",
+          "19": "10.d4 gana espacio en el centro; las blancas compensan los peones doblados con el dominio central.",
+          "21": "11.Ac1 retira el alfil de g5 tras ...Ce6, evitando perder tiempo y manteniendo el par de alfiles."
         }
       },
       {
         "name": "4...Ac5",
         "group": "Española 4.Ab5",
+        "idea": "Con 4...Ac5 las negras buscan una posición más activa que la simétrica. Las blancas abren el centro con 6.Cxe5 y d4 para ganar espacio y atacar el alfil, pero las negras responden con ...Ab4 y contrajuego contra la estructura blanca; la posición se vuelve táctica y hay que cuidar el rey.",
         "moves": [
           "e4",
           "e5",
@@ -722,13 +812,18 @@
           "Qxf6"
         ],
         "notes": {
-          "11": "Truco central: se recupera la pieza con d4.",
-          "17": "El centro blanco avanza con fuerza."
+          "8": "4...Ac5 apunta a f2 y evita la clavada simétrica; es una alternativa más activa, que lleva la partida a un juego más abierto.",
+          "11": "6.Cxe5 captura el peón central, pues si ...Cxe5 sigue d4 ganando tiempo contra el alfil y el caballo.",
+          "13": "7.d4 ataca el alfil de c5 y el caballo de e5, ganando espacio en el centro.",
+          "15": "8.f4 refuerza el centro y prepara e5, buscando ganar un tiempo atacando el caballo de f6.",
+          "17": "9.e5 ataca el caballo de f6 y abre líneas; las negras contestan con ...Ab4, buscando contrajuego.",
+          "19": "10.exf6 gana el caballo, pero las negras recuperan con ...Dxf6 y obtienen actividad por el desarrollo de sus piezas."
         }
       },
       {
         "name": "5.Aa4",
         "group": "Rubinstein 4...Cd4",
+        "idea": "Con 4...Cd4 las negras buscan un caballo activo en el centro, que amenaza con cambiar el caballo de f3. Las blancas retiran el alfil a a4 y capturan e5 con 6.Cxe5, a cambio de que las negras tengan desarrollo y presión sobre f2; es una línea compleja que requiere precisión.",
         "moves": [
           "e4",
           "e5",
@@ -750,13 +845,18 @@
           "d6"
         ],
         "notes": {
-          "8": "Las negras rompen la simetría e invitan a complicar.",
-          "12": "A cambio del peón, las negras tienen actividad."
+          "8": "4...Cd4 ataca el alfil de b5 y el caballo de f3. Es una jugada activa pero que expone al caballo a ser cambiado.",
+          "9": "5.Aa4 mantiene el alfil en la diagonal y evita cambiarlo, conservando la presión sobre c6.",
+          "10": "5...Ac5 desarrolla el alfil con presión sobre f2 y apoya el caballo de d4.",
+          "11": "6.Cxe5 gana un peón central y amenaza ideas tácticas contra el caballo de c6 ausente, aunque cede tiempo de desarrollo.",
+          "13": "7.Cd3 ataca el alfil de c5 para ganar tiempo y regresar el caballo a una casilla segura.",
+          "15": "8.e5 ataca el caballo de f6 y gana espacio; fuerza al caballo a retirarse a e8 con las blancas más activas."
         }
       },
       {
         "name": "5.Cxd4",
         "group": "Rubinstein 4...Cd4",
+        "idea": "Aquí las blancas cambian con 5.Cxd4 y las negras recapturan con ...exd4, atacando el caballo de c3. Tras 6.e5 se abren líneas y se simplifican piezas hasta un final de damas cambiadas; el resultado suele ser una posición igualada, con actividad en ambos bandos.",
         "moves": [
           "e4",
           "e5",
@@ -780,13 +880,18 @@
           "d5"
         ],
         "notes": {
-          "11": "Línea forzada: practica el cálculo de cambios.",
-          "20": "Final equilibrado."
+          "9": "5.Cxd4 cambia el caballo activo de las negras y evita que moleste en el centro.",
+          "10": "5...exd4 recaptura abriendo el juego y atacando el caballo de c3.",
+          "11": "6.e5 ataca el caballo de f6 y abre la columna e; es una forma de ganar tiempo en el desarrollo.",
+          "12": "6...dxc3 captura el caballo de c3 y deja el peón avanzado atacando b2 y d2.",
+          "13": "7.exf6 recupera la pieza capturando el caballo de f6 y abre la columna e.",
+          "16": "8...De5+ da jaque centralizando la dama y fuerza el cambio de damas."
         }
       },
       {
         "name": "Línea principal",
         "group": "Escocesa 4.d4",
+        "idea": "La línea principal con 4.d4 abre el centro de golpe: las blancas ganan espacio y desarrollo con 5.Cxd4. Las negras clavan con ...Ab4 y tras los cambios obtienen peones doblados en c, a cambio del par de alfiles; las blancas buscan actividad y presión sobre el flanco de rey con Ag5.",
         "moves": [
           "e4",
           "e5",
@@ -810,12 +915,19 @@
           "Be6"
         ],
         "notes": {
-          "7": "Abrir el centro da juego más dinámico."
+          "7": "4.d4 abre el centro: busca ventaja de desarrollo y espacio, a cambio de simplificar la posición.",
+          "9": "5.Cxd4 recupera el peón y centraliza el caballo, que ataca el de c6.",
+          "10": "5...Ab4 clava el caballo de c3, que defiende el peón de e4, y presiona sobre el centro.",
+          "11": "6.Cxc6 cambia el caballo activo de las negras para dañar su estructura de peones.",
+          "12": "6...bxc6 recaptura con el peón de b, que da un centro sólido pero deja peones doblados en c.",
+          "13": "7.Ad3 desarrolla el alfil apuntando al flanco de rey, y prepara el enroque.",
+          "19": "10.Ag5 clava el caballo de f6 y busca ventaja de desarrollo contra el rey enrocado."
         }
       },
       {
         "name": "El truco ...Cxe4",
         "group": "Italiana 4.Ac4",
+        "idea": "Con 4.Ac4 las blancas entran en un tipo de posición similar a la Italiana, pero permiten el golpe 4...Cxe4. Tras 5.Cxe4 d5 las negras horquillan alfil y caballo, aunque las blancas recuperan la pieza con 6.Ad3 y 7.Axe4. El resultado es una posición tranquila e igualada.",
         "moves": [
           "e4",
           "e5",
@@ -834,13 +946,18 @@
           "d4"
         ],
         "notes": {
-          "8": "Truco del centro: tras ...d5 las negras recuperan la pieza.",
-          "10": "Doble ataque con el peón."
+          "7": "4.Ac4 apunta a f7 y desarrolla con una amenaza latente; deja e4 con una defensa que puede ser desafiada.",
+          "8": "4...Cxe4 captura el peón de e4 y plantea un truco táctico: si 5.Cxe4 las negras tienen ...d5 con horquilla.",
+          "9": "5.Cxe4 recupera la pieza y elimina el caballo agresor, evitando perder material.",
+          "10": "5...d5 horquilla alfil de c4 y caballo de e4: es el punto clave del truco negro.",
+          "11": "6.Ad3 salva el alfil atacado por el peón de d5 y mantiene la diagonal hacia h7; las negras ganan la pieza de e4 solo a cambio de la suya.",
+          "13": "7.Axe4 recupera la pieza; la posición queda equilibrada con un desarrollo similar para ambos."
         }
       },
       {
         "name": "Sistema Glek",
         "group": "Fianchetto 4.g3",
+        "idea": "En el sistema Glek las blancas fianchettean el alfil de rey con 4.g3 y buscan una posición sólida, parecida a un Escocés invertido. Después de ...d5 y los cambios, la estructura blanca se resiente en c, pero el alfil de g2 queda fuerte; el plan es enrocar y jugar d4, reforzando el centro.",
         "moves": [
           "e4",
           "e5",
@@ -861,8 +978,13 @@
           "d4"
         ],
         "notes": {
-          "7": "Sistema flexible: el alfil presiona la gran diagonal.",
-          "8": "La respuesta activa es golpear con ...d5."
+          "7": "4.g3 prepara el fianchetto del alfil en g2, para presionar el centro desde lejos y mantener la solidez.",
+          "8": "4...d5 golpea el centro e intenta ganar espacio ante el plan lento de las blancas.",
+          "9": "5.exd5 abre el centro y cambia peones antes de que las negras puedan consolidar.",
+          "11": "6.Ag2 desarrolla el alfil a su diagonal larga, que presiona el caballo de d5 y la casilla b7.",
+          "12": "6...Cxc3 cambia el caballo de c3 y obliga a las blancas a recapturar, dañando su estructura.",
+          "13": "7.bxc3 abre la columna b y prepara el centro; las blancas aceptan los peones doblados a cambio de actividad.",
+          "17": "9.d4 reclama el centro y completa el plan: espacio y el alfil de g2 con una diagonal abierta."
         }
       }
     ]
@@ -885,6 +1007,7 @@
     "lines": [
       {
         "name": "Línea principal 3...Cf6",
+        "idea": "Las blancas preparan d4 con 3.c3 para montar un gran centro de peones. Tras 4.d4 Cxe4 el empuje 5.d5 gana espacio con tempo sobre el caballo de c6, y 6.Cxe5 recupera el peón. El plan es activar la dama en d4 y aprovechar la columna e; las negras deben cuidar su caballo de e4 y el rey en el centro.",
         "moves": [
           "e4",
           "e5",
@@ -900,16 +1023,19 @@
           "Ng6",
           "Qd4"
         ],
+        "group": "3...Cf6",
         "notes": {
-          "5": "3.c3: la Ponziani.",
-          "9": "5.d5 gana espacio y expulsa al caballo.",
-          "13": "7.Dd4 centraliza la dama con presión."
-        },
-        "group": "3...Cf6"
+          "5": "3.c3 prepara d4 para ocupar el centro con dos peones; es la jugada que da nombre a la Ponziani.",
+          "8": "4...Cxe4 captura el peón central: es la réplica más activa, pero deja el caballo adelantado y expuesto a ataques posteriores.",
+          "9": "5.d5 ataca el caballo de c6 y lo obliga a moverse, ganando espacio y tiempo.",
+          "11": "6.Cxe5 recupera el peón y de paso ataca la pieza de c6/g6 y presiona sobre la columna e.",
+          "13": "7.Dd4 centraliza la dama: defiende el caballo de e5, ataca el caballo de e4 y deja a las negras con problemas de coordinación."
+        }
       },
       {
         "name": "Final tras 7.Dd4",
         "group": "3...Cf6",
+        "idea": "Continuación de la línea principal en la que las negras buscan liquidar la tensión de la columna e con ...De7 y cambios de damas. El resultado es un final tranquilo con material igualado, donde las blancas tienen algo más de espacio y desarrollo. Las negras deben cuidar su estructura y el desarrollo de las piezas menores.",
         "moves": [
           "e4",
           "e5",
@@ -933,12 +1059,17 @@
           "d6"
         ],
         "notes": {
-          "14": "La clavada sobre la columna e permite recuperar la pieza."
+          "14": "7...De7 clava el caballo de e5 y ataca el de e4: busca igualar material y descargar la presión blanca.",
+          "15": "8.Dxe4 gana la pieza de e4; la clavada sobre la columna e es lo que permite recuperar la pieza sin pérdida.",
+          "16": "8...Dxe5 recupera la pieza de e5: el material queda igualado tras los cambios.",
+          "17": "9.Dxe5+ fuerza el cambio de damas, simplificando hacia un final con el rey negro aún en el centro.",
+          "19": "10.Af4 desarrolla el alfil con presión sobre c7 y gana tiempo en un final donde el desarrollo cuenta."
         }
       },
       {
         "name": "4...exd4 5.e5",
         "group": "3...Cf6",
+        "idea": "Las negras capturan en d4 en lugar de ir a e4, y las blancas responden 5.e5 para ganar espacio y expulsar al caballo de f6. Tras recuperar el peón con cxd4 las blancas disponen de un centro amplio, pero deben cuidar que su estructura avanzada no se convierta en objetivo. Las negras buscan romperla con ...d6.",
         "moves": [
           "e4",
           "e5",
@@ -961,13 +1092,17 @@
           "Qc2"
         ],
         "notes": {
-          "9": "e5 expulsa al caballo y gana espacio.",
-          "11": "La dama presiona el caballo y b7."
+          "8": "4...exd4 abre el centro: las negras aceptan el peón y evitan la línea con ...Cxe4.",
+          "9": "5.e5 ataca el caballo de f6 y gana espacio, obligándolo a ir a d5 o a otra casilla.",
+          "11": "6.Db3 ataca el caballo de d5 y el peón de b7 a la vez, aprovechando que la dama ya no tiene el peón c3 delante.",
+          "13": "7.cxd4 recupera el peón y deja a las blancas con un centro de peones d4-e5 y la columna c abierta.",
+          "17": "9.dxe5 mantiene la tensión: con el peón en e5 las blancas buscan ventaja de espacio y desarrollo."
         }
       },
       {
         "name": "Variante Fraser 5...Ac5",
         "group": "3...Cf6",
+        "idea": "Variante Fraser: tras 5.d5 las negras sacrifican una pieza con ...Ac5 y ...Axf2+ para atraer al rey blanco fuera de casa. Si las blancas aceptan y evitan los trucos, quedan con material extra y la tarea es resistir el ataque. Las negras buscan jaques y tiempos; las blancas deben cuidar el rey en e2 y la pieza capturada.",
         "moves": [
           "e4",
           "e5",
@@ -986,13 +1121,17 @@
           "Qd5"
         ],
         "notes": {
-          "10": "Las negras sacrifican una pieza para atacar.",
-          "15": "La dama ataca el caballo y amenaza f7."
+          "9": "5.d5 ataca el caballo de c6 y gana tiempo en el centro, como en la línea principal.",
+          "10": "5...Ac5 ignora el ataque al caballo y busca actividad: apunta a f2, el punto débil de las blancas.",
+          "12": "6...Axf2+ es el sacrificio de pieza: obliga al rey blanco a moverse y deja a las negras con iniciativa.",
+          "14": "7...Ab6 salva el alfil, atacado por el rey, tras haber ganado el peón de f2; el rey blanco en e2 queda sin enroque y las negras mantienen la iniciativa.",
+          "15": "8.Dd5 ataca el caballo de e4 y amenaza f7; con la dama activa las blancas consolidan la ventaja material."
         }
       },
       {
         "name": "4.Da4 f6",
         "group": "3...d5",
+        "idea": "Con 3...d5 las negras golpean el centro de inmediato, y 4.Da4 pone la dama en la diagonal a4-e8 para presionar el caballo de c6 y resolver la tensión. La réplica 4...f6 sostiene e5 y prepara un esquema sólido. Las blancas buscan presión sobre c6 y un centro flexible; las negras, completar su desarrollo sin ceder el peón.",
         "moves": [
           "e4",
           "e5",
@@ -1011,13 +1150,17 @@
           "d4"
         ],
         "notes": {
-          "6": "La reacción central más sólida.",
-          "7": "La clavada sobre c6 presiona e5."
+          "6": "3...d5 es la reacción central: las negras contraatacan el peón e4 en lugar de defender e5.",
+          "7": "4.Da4 clava el caballo de c6 contra el rey, amenazando capturar en d5 o en c6 según la respuesta.",
+          "8": "4...f6 sostiene e5 y evita perder el peón; es la defensa más sólida aunque debilita la diagonal del rey.",
+          "9": "5.Ab5 añade presión sobre c6: la clavada combinada con la dama busca desorganizar el apoyo del peón e5.",
+          "15": "8.d4 abre el centro y aprovecha el desarrollo ya logrado, con las blancas mejor colocadas."
         }
       },
       {
         "name": "4.Da4 Ad7",
         "group": "3...d5",
+        "idea": "En lugar de 4...f6, las negras juegan ...Ad7 para desclavar el caballo de c6 y preparar ...Cd4. El peón de d5 cae tras 5.exd5, pero las negras ganan desarrollo y cambian caballos con tempo. Las blancas tienen un peón extra y deben consolidar; las negras buscan compensación con piezas activas.",
         "moves": [
           "e4",
           "e5",
@@ -1040,12 +1183,17 @@
           "O-O"
         ],
         "notes": {
-          "8": "Gambito: las negras entregan un peón por desarrollo."
+          "8": "4...Ad7 ataca la dama de a4 y busca desclavar el caballo de c6: es la clave de la variante.",
+          "9": "5.exd5 captura el peón central; las blancas ganan material, pero la dama sigue en la diagonal atacada.",
+          "10": "5...Cd4 es una jugada de contraataque: si las blancas toman con cxd4 pierden la dama por Axa4.",
+          "11": "6.Dd1 retira la dama del ataque y mantiene el peón extra: es la respuesta precisa.",
+          "15": "8.Ac4 desarrolla el alfil con presión sobre f7, aprovechando que el peón de d5 queda protegido."
         }
       },
       {
         "name": "Contragambito Ponziani",
         "group": "3...f5",
+        "idea": "El Contragambito Ponziani (3...f5) lanza un ataque inmediato contra e4 y busca complicaciones. Las blancas deben reaccionar con d4 y evitar capturas innecesarias mientras el rey negro queda algo expuesto. La idea es aprovechar la debilidad de la diagonal e8-h5 y desarrollar con tempo, en vez de aceptar el desafío sin precaución.",
         "moves": [
           "e4",
           "e5",
@@ -1062,13 +1210,17 @@
           "Bf4"
         ],
         "notes": {
-          "6": "Respuesta agresiva y arriesgada.",
-          "7": "Golpe central: no aceptes complicaciones sin desarrollar."
+          "6": "3...f5 contraataca el peón de e4 de forma agresiva: abre la diagonal del rey negro y busca iniciativa.",
+          "7": "4.d4 refuerza el centro y mantiene la presión en e5; es la reacción natural ante el contragambito.",
+          "9": "5.Cxe5 recupera el peón central y ataca el caballo de c6, aprovechando el peón e5 débil.",
+          "10": "5...Df6 ataca el caballo de e5 y busca recuperar el peón con presión sobre f2.",
+          "11": "6.Cg4 ataca la dama y la obliga a moverse, ganando un tiempo para las blancas."
         }
       },
       {
         "name": "Sistema sólido",
         "group": "3...d6",
+        "idea": "Con 3...d6 las negras defienden e5 de forma sólida y esperan. Las blancas obtienen un centro ideal con d4 y desarrollan con naturalidad (Ad3, O-O, Te1). El plan es presionar e5 y ganar espacio sin riesgos; las negras deben encontrar contrajuego con ...exd4 o ...Cf6.",
         "moves": [
           "e4",
           "e5",
@@ -1085,7 +1237,11 @@
           "Re1"
         ],
         "notes": {
-          "7": "Las blancas obtienen el centro ideal."
+          "6": "3...d6 defiende e5 con un peón y abre la diagonal del alfil de c8: respuesta sólida sin complicaciones.",
+          "7": "4.d4 ocupa el centro con peones en d4 y e4, la meta de la Ponziani.",
+          "9": "5.Ad3 desarrolla el alfil protegiendo e4 y preparando el enroque.",
+          "11": "6.O-O pone el rey a salvo y prepara la torre para la columna e.",
+          "13": "7.Te1 coloca la torre en la columna e, aumentando la presión sobre e5 y apoyando el avance del centro."
         }
       }
     ]
@@ -1108,6 +1264,7 @@
     "lines": [
       {
         "name": "2...Cf6 3.d3",
+        "idea": "Las blancas juegan 3.d3 para mejorar la posición sin buscar amenazas inmediatas: refuerzan e4, abren la diagonal del alfil de c1 y mantienen el alfil de c4 apuntando a f7. El plan típico es Cf3, O-O y quizá Cc3. Las negras suelen responder con ...c6 y ...d5 para ocupar el centro, y las blancas retiran el alfil a b3 para conservar la diagonal.",
         "moves": [
           "e4",
           "e5",
@@ -1119,15 +1276,19 @@
           "d5",
           "Bb3"
         ],
+        "group": "2...Cf6",
         "notes": {
-          "3": "2.Ac4: la Apertura de Alfil.",
-          "9": "5.Ab3: el alfil se mantiene en la diagonal."
-        },
-        "group": "2...Cf6"
+          "3": "2.Ac4 desarrolla el alfil hacia f7, la casilla más débil del bando negro al inicio, y da nombre a la apertura.",
+          "4": "2...Cf6 desarrolla con tempo, pues ataca el peón de e4 y obliga a las blancas a defenderlo.",
+          "5": "3.d3 defiende e4 con un peón y deja libre el alfil de c1, a cambio de un centro algo más pasivo que con d4.",
+          "6": "3...c6 prepara ...d5 apoyando esa casilla con un peón para disputar el centro.",
+          "9": "5.Ab3 evita que ...d5 gane tiempo al alfil y lo mantiene en la diagonal a7-g1, aunque a costa de un movimiento extra."
+        }
       },
       {
         "name": "Contra 3...Cc6",
         "group": "2...Cf6",
+        "idea": "Tras 3.d3 Cc6 las negras plantean ...Ca5 para cambiar el alfil de c4, la pieza que más presiona f7. Las blancas aceptan el cambio recapturando con peón, lo que les da la columna d semiabierta y un centro compacto. Las negras ganan la pareja de alfiles a cambio de la estructura; el plan blanco es enrocar y presionar por la columna d.",
         "moves": [
           "e4",
           "e5",
@@ -1145,13 +1306,17 @@
           "d6"
         ],
         "notes": {
-          "8": "Las negras buscan eliminar el alfil de casillas claras.",
-          "11": "Recapturar hacia el centro controla d5."
+          "5": "3.d3 sostiene e4 y deja un esquema sólido; renuncia a atacar el centro de inmediato con d4.",
+          "6": "3...Cc6 desarrolla y presiona e5, preparando la maniobra ...Ca5 contra el alfil.",
+          "8": "4...Ca5 ataca el alfil de c4 con la idea de cambiarlo, quitando la pieza que apunta a f7.",
+          "10": "5...Cxc4 elimina el alfil de casillas claras de las blancas, que pierden esa presión sobre f7.",
+          "11": "6.dxc4 recaptura hacia el centro, controla d5 y abre la columna d para la dama y la torre blancas."
         }
       },
       {
         "name": "3...d5",
         "group": "2...Cf6",
+        "idea": "Con 3...d5 las negras golpean el centro de inmediato para igualar y ganar espacio, aprovechando que el alfil de c4 queda en la diagonal del peón. Las blancas responden con exd5 y desarrollan con rapidez (Cf3, O-O, Te1). El plan blanco es presionar e5 por la columna e; las negras buscan desarrollarse sin debilitar su estructura.",
         "moves": [
           "e4",
           "e5",
@@ -1171,13 +1336,17 @@
           "Bh5"
         ],
         "notes": {
-          "6": "Ruptura central inmediata.",
-          "13": "Presión sobre e5 por la columna abierta."
+          "6": "3...d5 es la ruptura central inmediata: ataca el alfil de c4 y el peón de e4 a la vez.",
+          "7": "4.exd5 elimina el peón que amenazaba al alfil y abre la columna e para después presionar e5.",
+          "9": "5.Cf3 desarrolla el caballo y ataca e5, el peón que sostiene el centro negro.",
+          "13": "7.Te1 coloca la torre en la columna e, que queda más abierta, para aumentar la presión sobre e5.",
+          "15": "8.h3 pregunta al alfil de g4, para que decida si cambia el caballo de f3 o se retira, ganando espacio en el flanco de rey."
         }
       },
       {
         "name": "Gambito Urusov 3.d4",
         "group": "2...Cf6",
+        "idea": "El gambito Urusov (3.d4) sacrifica un peón para ganar tiempo de desarrollo y abrir líneas. Las blancas retoman el peón con la dama en d4, que domina el centro, y juegan Ag5, Cc3 y enroque largo con torres hacia el centro. Las negras deben desarrollarse con cuidado y no perder tiempo; si logran estabilizarse, tienen el peón de más.",
         "moves": [
           "e4",
           "e5",
@@ -1197,13 +1366,17 @@
           "d5"
         ],
         "notes": {
-          "5": "Un peón a cambio de desarrollo veloz.",
-          "15": "Enroque largo y torres al centro."
+          "5": "3.d4 abre el centro ofreciendo un peón: la idea es desarrollo rápido y control de casillas centrales, no ganar material inmediato.",
+          "7": "4.Cf3 amenaza recuperar el peón de d4 y desarrolla una pieza; si ...Cxe4, la dama podrá tomar con tempo.",
+          "9": "5.Dxd4 recupera el peón centralizando la dama, que ataca el caballo de e4 y presiona g7.",
+          "11": "6.Ag5 clava o presiona el caballo de f6 y desarrolla otra pieza con tempo.",
+          "15": "8.O-O-O enroca largo para llevar la torre a la columna d, mientras las negras activan su juego con ...d5."
         }
       },
       {
         "name": "3.c3 y d4",
         "group": "2...Ac5",
+        "idea": "Con 3.c3 las blancas preparan d4 para formar un gran centro de peones. Si las negras reaccionan con ...Cf6, el avance d4 tensa la posición y conduce a un juego muy táctico donde ambos bandos atacan piezas ajenas. Las blancas buscan iniciativa sobre f7 con la dama; las negras confían en su contraataque con ...d5 y en la actividad de sus piezas.",
         "moves": [
           "e4",
           "e5",
@@ -1227,13 +1400,17 @@
           "dxe2"
         ],
         "notes": {
-          "10": "...d5 contraataca el alfil: no huyas con el caballo.",
-          "13": "La dama ataca c5 y apunta a f7."
+          "5": "3.c3 prepara d4 para tomar el centro con dos peones y ofrece un refugio a la dama o al alfil.",
+          "7": "4.d4 desafía al alfil de c5 y a e5: abre el centro aprovechando que las negras aún no han enrocado.",
+          "9": "5.e5 ataca el caballo de f6 para ganar tiempo y desorganizar la defensa negra.",
+          "10": "5...d5 contraataca el alfil de c4 en lugar de retirar el caballo, abriendo una posición muy táctica.",
+          "13": "7.Dh5 ataca c5 y apunta a f7 a la vez, intentando aprovechar la actividad de las piezas blancas."
         }
       },
       {
         "name": "Italiana tranquila",
         "group": "2...Ac5",
+        "idea": "Esta línea es una transposición a la Italiana: tras ...Ac5 las blancas juegan Cf3, c3 y d3 para construir un centro sólido sin precipitarse. El plan típico es enrocar, preparar Cbd2 y quizá h3 y a4 para maniobrar con calma. Ningún bando busca ventajas inmediatas; se trata de mejorar la posición paso a paso.",
         "moves": [
           "e4",
           "e5",
@@ -1247,12 +1424,17 @@
           "Nc6"
         ],
         "notes": {
-          "10": "Se llega por otro orden a la Italiana: las mismas ideas sirven."
+          "5": "3.Cf3 desarrolla el caballo y ataca e5, llegando a la Italiana por otro orden de jugadas.",
+          "6": "3...d6 refuerza e5 con un peón y prepara el desarrollo del alfil de c8, a costa de bloquear un poco su alfil de c8.",
+          "7": "4.c3 prepara d4 y deja una casilla de retirada para el alfil, siguiendo el esquema de la Italiana.",
+          "9": "5.d3 abandona la ruptura inmediata y asegura e4, dejando una estructura sólida y flexible.",
+          "10": "5...Cc6 completa el desarrollo y presiona e5; el juego sigue con ideas típicas de la Italiana tranquila."
         }
       },
       {
         "name": "Calabresa 2...c6",
         "group": "Otras respuestas",
+        "idea": "La Calabresa (2...c6) permite a las negras preparar ...d5 para formar un gran centro. Las blancas reaccionan con d4 y, tras el intercambio de peones, usan jaques como Ab5+ para eliminar el alfil de casillas claras y ganar el peón de e5. Las negras recuperan tiempo con desarrollo y presión sobre e5, mientras las blancas defienden su ventaja de material.",
         "moves": [
           "e4",
           "e5",
@@ -1271,13 +1453,17 @@
           "Nf3"
         ],
         "notes": {
-          "6": "Las negras quieren un gran centro.",
-          "9": "El jaque deshace la idea antes de que cuaje."
+          "4": "2...c6 prepara ...d5 para tener un centro de dos peones, aunque deja la diagonal del alfil de c8 y el rey de e8 algo expuestos.",
+          "6": "3...d5 ataca el alfil y el peón de e4 a la vez, buscando el centro.",
+          "9": "5.Ab5+ da jaque con el alfil para forzar ...Ad7 y cambiarlo, evitando que las negras ganen tiempo atacándolo.",
+          "11": "6.Axd7+ cambia el alfil de casillas claras, simplificando y dejando a las negras sin esa pieza activa.",
+          "13": "7.dxe5 gana un peón en el centro; las negras buscan recuperarlo con ...Cc6 aprovechando el desarrollo."
         }
       },
       {
         "name": "Dama a h5 (cómo defenderla)",
         "group": "Otras respuestas",
+        "idea": "Con 3.Dh5 las blancas amenazan Dxf7 mate usando dama y alfil sobre f7. Es una trampa para principiantes, pero es mala si el rival defiende bien. Las negras responden ...g6 atacando la dama con tempo, y luego ...Cf6 para tapar la amenaza y desarrollarse, y las blancas deben retirar la dama y desarrollar con calma.",
         "moves": [
           "e4",
           "e5",
@@ -1293,9 +1479,11 @@
           "d6"
         ],
         "notes": {
-          "5": "Amenaza Dxf7 mate.",
-          "6": "...g6 defiende ganando un tiempo.",
-          "8": "...Cf6 tapa la segunda amenaza."
+          "5": "3.Dh5 amenaza Dxf7 mate, pues la dama y el alfil de c4 atacan f7 a la vez; también ataca el peón de e5.",
+          "6": "3...g6 ataca la dama con un peón, defendiendo el peón de e5 con tempo y evitando el mate en f7.",
+          "7": "4.Df3 mantiene la presión sobre f7 con la dama y el alfil, renovando la amenaza de mate.",
+          "8": "4...Cf6 interpone el caballo en la columna f, tapa la amenaza y ataca el peón de e4.",
+          "11": "6.Cbc3 desarrolla otra pieza y defiende e4; las blancas ya no tienen ataque y deben jugar con normalidad."
         }
       }
     ]
@@ -1318,6 +1506,7 @@
     "lines": [
       {
         "name": "Contra ...d5 y ...c5",
+        "idea": "Es la estructura clásica del Londres contra ...d5 y ...c5: las blancas mejoran la posición sin amenazas inmediatas. Sacan el alfil de c1 antes de e3, juegan c3 y Cbd2 para sostener e4 y mantienen un centro firme. El plan típico es Ag3, Ad3 y O-O, y después Ce5 o un ataque en el flanco de rey; las negras buscan ...c4 o ...Cb4 para ganar espacio y molestar el alfil de d3.",
         "moves": [
           "d4",
           "d5",
@@ -1335,15 +1524,20 @@
           "O-O",
           "Bd3"
         ],
+        "group": "Contra ...d5",
         "notes": {
-          "3": "2.Af4: el alfil sale antes de e3.",
-          "13": "7.Ag3: no cambies el alfil fácilmente."
-        },
-        "group": "Contra ...d5"
+          "3": "2.Af4 saca el alfil de c1 antes de cerrar la diagonal con e3, que es la idea central del sistema Londres: el alfil queda fuera de la cadena de peones.",
+          "8": "4...c5 ataca el centro blanco desde el flanco de dama; las blancas responden con c3 en lugar de abrir el juego con dxc5.",
+          "9": "5.c3 sostiene d4 y deja a la dama blanca la diagonal d1-b3; es la estructura típica del Londres, sólida pero algo pasiva.",
+          "12": "6...Ad6 ofrece el cambio de los alfiles casi malos: las negras apuntan al alfil de f4, el que da nombre a toda la apertura.",
+          "13": "7.Ag3 retira el alfil sin cambiarlo; si las negras capturan en g3, las blancas recapturan con hxg3 y ganan la columna h abierta contra el enroque.",
+          "15": "8.Ad3 apunta al flanco de rey y deja lista la maniobra Ce5 o el avance e4 cuando la posición lo permita."
+        }
       },
       {
         "name": "...c5 y ...Db6",
         "group": "Contra ...d5",
+        "idea": "Con ...c5 y ...Db6 las negras atacan b2, el punto débil clásico del Londres, porque el alfil de f4 ya no lo protege. Las blancas responden con Db3 para defender el peón y ofrecer el cambio de damas, y si las negras evitan el cambio con ...c4 deben retirar la dama de b3. Después, las blancas ganan tiempos al jugar Dc1 y desarrollar con calma, mientras que las negras tienen más espacio en el flanco de dama.",
         "moves": [
           "d4",
           "d5",
@@ -1362,13 +1556,18 @@
           "Nf3"
         ],
         "notes": {
-          "8": "La dama negra ataca b2, el punto débil del Londres.",
-          "9": "Ofrecer el cambio de damas resuelve el problema."
+          "4": "2...c5 ataca desde el principio el centro blanco y prepara ...Db6 contra b2, el peón sin defensa en este sistema.",
+          "8": "4...Db6 ataca b2 y, de paso, la diagonal hacia el flanco de dama; las blancas necesitan una respuesta concreta.",
+          "9": "5.Db3 defiende b2 y propone el cambio de damas, con lo que se resuelve el problema del peón débil.",
+          "10": "5...c4 rechaza el cambio y gana espacio atacando la dama blanca, pero fija una estructura donde las blancas pueden jugar e4 más adelante.",
+          "12": "6...Af5 deja la dama blanca de c2 sin buenas casillas y gana tiempo atacándola, aunque sacar el alfil antes de ...e6 puede dejar debilidades.",
+          "13": "7.Dc1 retira la dama a una casilla segura y mantiene b2 defendido; las blancas desarrollan Cf3 y siguen con su plan."
         }
       },
       {
         "name": "...Af5 simétrico",
         "group": "Contra ...d5",
+        "idea": "Cuando las negras sacan pronto el alfil de c8 con ...Af5, el Londres no puede seguir con su plan habitual y conviene golpear con c4 para presionar el centro. Las blancas buscan abrir líneas y aprovechar la diagonal a1-h8 y la presión sobre b7 con Db3. El cambio de damas en b3 deja a las blancas con una columna a semiabierta y un flanco de dama más activo, con ventaja de espacio.",
         "moves": [
           "d4",
           "d5",
@@ -1387,13 +1586,18 @@
           "axb3"
         ],
         "notes": {
-          "7": "Contra ...Af5 conviene golpear con c4.",
-          "15": "La torre de a1 gana una columna y el flanco de dama avanza."
+          "4": "2...Af5 es el espejo del Londres: las negras sacan su alfil antes de ...e6 y copian el esquema blanco.",
+          "7": "4.c4 ataca el peón de d5 y evita que las negras copien sin más el plan; el golpe c4 es la respuesta típica contra ...Af5 simétrico.",
+          "9": "5.Cc3 refuerza la presión sobre d5 y desarrolla una pieza; la tensión central se resuelve en ventaja del bando que está mejor desarrollado.",
+          "11": "6.Db3 ataca b7 y d5 a la vez, así que las negras deben encontrar una respuesta precisa y suelen ofrecer el cambio de damas.",
+          "13": "7.c5 gana espacio y ataca la dama de b6, que debe cambiarse o retirarse; también cierra el flanco de dama para fijar la estructura.",
+          "15": "8.axb3 recaptura abriendo la columna a para la torre y mejora el flanco de dama de las blancas con una estructura sana."
         }
       },
       {
         "name": "...Ad6",
         "group": "Contra ...d5",
+        "idea": "Con ...Ad6 las negras quieren cambiar el alfil de f4, la pieza que da nombre al sistema. Las blancas retiran el alfil a g3 y mantienen el cambio en reserva, porque capturar en g3 abriría la columna h contra su propio enroque. El plan típico es Ad3, c3, Cbd2 y después Ce5 con f4, para buscar un ataque en el flanco de rey; las negras responden con ...c5, ...b6 y ...Ab7 para presionar el centro.",
         "moves": [
           "d4",
           "d5",
@@ -1416,13 +1620,17 @@
           "f4"
         ],
         "notes": {
-          "9": "No cambies tú: si capturan en g3, se abre la columna h.",
-          "19": "Ne5 y f4: plan de ataque clásico."
+          "8": "4...Ad6 pone el alfil frente al de f4 y propone el cambio, que dejaría a las blancas sin su pieza más característica.",
+          "9": "5.Ag3 evita perder el alfil y lo mantiene en la diagonal b8-h2; si las negras cambian, la recaptura con hxg3 abre la columna h.",
+          "11": "6.Ad3 apunta al flanco de rey, sostiene el centro y deja lista la casilla e5 para un caballo.",
+          "17": "9.Ce5 ocupa una casilla central fuerte y prepara f4; la presencia del alfil negro de b7 no impide el avance, pero las blancas deben cuidar la estructura.",
+          "19": "10.f4 refuerza el caballo de e5 y abre camino al ataque en el flanco de rey, aunque debilita un poco la diagonal a7-g1."
         }
       },
       {
         "name": "Fianchetto de rey",
         "group": "Contra la India",
+        "idea": "Contra la India de rey, las blancas desarrollan el alfil a f4 y siguen con un esquema de peones e3, c3 y h3 para controlar el centro de forma segura. El alfil negro de g7 apunta a b2 y al centro, así que las blancas prefieren enrocar corto y mantener la estructura sólida. El plan típico es Cbd2, Dc2 y quizá Ch4 o Ce5 para presionar en el centro, mientras que las negras buscan ...c5 y ...b6 para activar el alfil de g7.",
         "moves": [
           "d4",
           "Nf6",
@@ -1442,12 +1650,18 @@
           "Bb7"
         ],
         "notes": {
-          "11": "h3 guarda la casilla h2 para el alfil."
+          "3": "2.Af4 saca el alfil de c1 antes de e3 y apunta a la diagonal b8-h2; las blancas mantienen el esquema Londres contra la defensa india.",
+          "5": "3.Cf3 desarrolla el caballo de rey y prepara e3 y el enroque corto, la estructura más sencilla para el Londres.",
+          "9": "5.Ae2 es una alternativa a Ad3 cuando las negras amenazan ...Cc6 o ...c5 con tensión en el centro; el alfil queda seguro y flexible.",
+          "11": "6.h3 deja una casilla de retirada en h2 para el alfil, así no se pierde al ser atacado por ...Ch5 o ...g5.",
+          "12": "6...c5 golpea el centro blanco desde el flanco de dama; es la respuesta típica de las negras contra el Londres.",
+          "15": "8.O-O pone el rey a salvo y completa el desarrollo del flanco de rey, con una estructura sólida y sin debilidades."
         }
       },
       {
         "name": "...b6 y ...Ab7",
         "group": "Contra la India",
+        "idea": "Contra el sistema ...b6 y ...Ab7 las negras controlan e4 y la gran diagonal con el alfil de b7. Las blancas desarrollan el alfil a f4 después de Cf3 y mantienen una estructura sólida, con Ad3 para controlar e4 y disputar la diagonal. El plan típico es c3, h3 y O-O, seguido de Cbd2 y Ce5; las negras buscan ...c5 y ...Ae7 para completar el desarrollo y luego presionar el centro con ...d6 o ...Ce4.",
         "moves": [
           "d4",
           "Nf6",
@@ -1466,12 +1680,18 @@
           "O-O"
         ],
         "notes": {
-          "9": "El alfil de d3 controla e4."
+          "5": "3.Af4 se juega con el caballo ya desarrollado en f3, por lo que las blancas tienen más flexibilidad en el orden de jugadas.",
+          "6": "3...b6 prepara ...Ab7 y el control de e4; es la forma clásica de las negras de contrarrestar el Londres desde la defensa india de dama.",
+          "9": "5.Ad3 controla la casilla e4 y apunta al flanco de rey, justo la diagonal que busca el alfil negro.",
+          "11": "6.c3 refuerza d4 y la cadena de peones, y da a la dama blanca la diagonal d1-a4 para más adelante.",
+          "13": "7.h3 prepara la retirada del alfil en h2 y evita el clavado ...Cg4 o ...Ag4, que molestaría el desarrollo blanco.",
+          "15": "8.O-O pone el rey a salvo; a partir de aquí el plan es Cbd2 y Ce5 para dominar la casilla central."
         }
       },
       {
         "name": "2...c5 3.d5",
         "group": "Contra ...c5",
+        "idea": "Con 2...c5 las negras atacan el centro de inmediato, y las blancas responden 3.d5 para ganar espacio y cerrar la posición. Después de ...Db6, el peón de b2 queda a la vista y aceptar el material cuesta tiempos a las negras. Las blancas buscan desarrollo rápido y centro con Cc3, e4 y f4; las negras deben tener cuidado con la dama lejos del juego, que puede quedar en peligro, y aun así pueden ganar un peón.",
         "moves": [
           "d4",
           "Nf6",
@@ -1488,13 +1708,18 @@
           "f4"
         ],
         "notes": {
-          "8": "Aceptar el peón cuesta tiempos.",
-          "11": "Centro y desarrollo a cambio."
+          "5": "3.d5 gana espacio y cierra la diagonal del alfil negro; la posición cambia a una estructura tipo Benoni donde el alfil de f4 queda bien colocado.",
+          "6": "3...Db6 ataca b2 y f2 a la vez; las negras buscan material y gana un tiempo contra el desarrollo blanco.",
+          "8": "4...Dxb2 acepta el peón pero deja la dama lejos del resto de las piezas; las blancas ganan tiempos con el desarrollo.",
+          "9": "5.Ad2 prepara Tb1 y Cb5 contra la dama negra, que ya no tiene un camino cómodo de regreso; las blancas luchan por la iniciativa.",
+          "11": "6.e4 ocupa el centro con un peón y abre la diagonal del alfil de f1; las blancas cobran su desarrollo ventajoso por el peón.",
+          "13": "7.f4 refuerza el centro y prepara un ataque con e5; el rey blanco está algo expuesto, pero el espacio compensa el material."
         }
       },
       {
         "name": "Londres con Cc3",
         "group": "Jobava",
+        "idea": "Es una versión más agresiva del Londres, con Cc3 antes que Cf3. El caballo apunta a b5, la casilla desde la que presiona c7, y el alfil sale a f4 sin esperar a e3. Después de ...c5, las blancas buscan un juego abierto y desarrollo rápido, usando la columna e y el alfil de d3; las negras necesitan evitar sorpresas con ...a6 y desarrollar sus piezas con precisión.",
         "moves": [
           "d4",
           "d5",
@@ -1512,8 +1737,12 @@
           "Bg4"
         ],
         "notes": {
-          "5": "Versión agresiva: el caballo apunta a b5.",
-          "10": "...a6 impide el salto a b5."
+          "3": "2.Cc3 es la señal de la versión más agresiva: el caballo se desarrolla pronto y apunta a b5 y e5, en vez de preparar un esquema lento con c3.",
+          "5": "3.Af4 sigue el plan Londres pero con el caballo ya en c3, por lo que la estructura blanca será más flexible y con más presión al centro.",
+          "6": "3...c5 ataca el centro blanco; las negras prefieren abrir la posición antes de que las blancas terminen su desarrollo.",
+          "9": "5.exd4 abre la columna e y deja un peón central en d4, que puede ser un objetivo pero da mucho juego a las piezas.",
+          "10": "5...a6 impide Cb5, el salto del caballo hacia c7, que sería una amenaza real; con esto las negras ganan un tiempo de desarrollo.",
+          "14": "7...Ag4 clava el caballo de f3 y presiona el centro; las blancas deben vigilar el desarrollo para no perder tiempos."
         }
       }
     ]
@@ -1535,6 +1764,7 @@
     "lines": [
       {
         "name": "Colle-Zukertort clásico",
+        "idea": "Es el Colle-Zukertort clásico: las blancas construyen el esquema e3, Ad3, c3 y Cbd2 sin buscar nada inmediato, y lo que preparan es la ruptura e4. Mejora la posición (centro, desarrollo y enroque) y apunta al enroque negro con las piezas menores. Las negras deben vigilar e5 y buscar contrajuego con ...c5 y ...Cc6.",
         "moves": [
           "d4",
           "d5",
@@ -1554,15 +1784,19 @@
           "Bxc5",
           "e4"
         ],
+        "group": "Con c3",
         "notes": {
-          "13": "7.O-O: todo listo para la ruptura.",
-          "17": "9.e4: la ruptura típica del Colle."
-        },
-        "group": "Con c3"
+          "7": "4.Ad3 coloca el alfil en su diagonal ideal hacia h7, a la vez que e3 abre el camino del alfil de c1 y deja la casilla e4 como objetivo.",
+          "9": "5.c3 sostiene d4 y deja a las negras sin presión sobre el centro. También prepara Cbd2 sin que el caballo estorbe al alfil de c1.",
+          "13": "7.O-O pone el rey a salvo antes de lanzar la ruptura; solo falta que el caballo de d2 esté cubierto para jugar e4.",
+          "15": "8.dxc5 cambia el peón de d4 para forzar al alfil negro a recapturar y ganar un tiempo para e4.",
+          "17": "9.e4 es la ruptura típica del Colle: abre la diagonal del alfil de d3 hacia h7 y aumenta la presión sobre el rey negro."
+        }
       },
       {
         "name": "Ruptura e4 (Koltanowski)",
         "group": "Con c3",
+        "idea": "Las blancas usan el mismo esquema del Colle con Cbd2 y Te1 para apoyar la ruptura e4. El plan es abrir el centro con e4 para que los alfiles y los caballos apunten al enroque negro. Las negras buscan igualar con ...dxe4 y cambiar piezas para aliviar la presión.",
         "moves": [
           "d4",
           "d5",
@@ -1587,13 +1821,17 @@
           "Bxe4"
         ],
         "notes": {
-          "17": "e4 es el momento que prepara toda la apertura.",
-          "21": "Alfiles apuntando al enroque negro."
+          "15": "8.Te1 libera la casilla f1 y protege e4 antes de la ruptura: la torre respalda el avance del peón de e3.",
+          "16": "8...Te8 es el movimiento típico de las negras: refuerzan e6 y se preparan para ...e5.",
+          "17": "9.e4 es el momento para el que se jugó toda la apertura: abre el centro y gana espacio.",
+          "19": "10.Cxe4 recupera el peón con la pieza activa y deja el caballo apuntando a f6 y d6.",
+          "21": "11.Axe4 deja al alfil de e4 mirando al enroque negro con buen juego de piezas; las blancas tienen más espacio."
         }
       },
       {
         "name": "Negras con ...e5",
         "group": "Con c3",
+        "idea": "Las negras usan ...e5 para ocupar el centro rápido, en una versión del Colle con De2 que prepara e4. Las blancas aceptan la tensión y responden con dxc5 para ganar tiempo y luego e4. La lucha es por el control de e4 y d4; las negras deben cuidar su estructura central.",
         "moves": [
           "d4",
           "d5",
@@ -1616,13 +1854,17 @@
           "e4"
         ],
         "notes": {
-          "16": "Las negras se adelantan en el centro.",
-          "19": "Se responde fijando la tensión con e4."
+          "11": "6.O-O pone el rey a salvo antes de que el centro se abra, pues las negras ya amenazan con liberarse con ...e5.",
+          "15": "8.De2 apoya la ruptura e4 y vigila la casilla e4 ante ...e5; es una preparación flexible.",
+          "16": "8...e5 las negras se adelantan en el centro y piden a las blancas que decidan qué hacer con d4.",
+          "17": "9.dxc5 elimina el peón de d4 y obliga al alfil a recapturar; así las blancas ganan una jugada para la ruptura central.",
+          "19": "10.e4 ocupa el centro con el peón y deja a las blancas con buen juego de piezas frente al centro negro."
         }
       },
       {
         "name": "...Dc7 y ataque en b4",
         "group": "Con c3",
+        "idea": "Con ...Dc7 las negras colocan la dama en la diagonal de b8-h2 y apuntan a h2 junto al alfil. Las blancas responden con dxc5 y b4 para ganar espacio en el flanco de dama y abrir la diagonal del alfil. El plan es mejorar la estructura y activar el alfil de b2, no buscar una táctica inmediata.",
         "moves": [
           "d4",
           "d5",
@@ -1646,12 +1888,17 @@
           "O-O"
         ],
         "notes": {
-          "17": "b4 gana espacio y abre la diagonal del alfil."
+          "12": "6...Dc7 prepara ...e5 y pone la dama en la diagonal b8-h2, con una amenaza latente sobre h2 junto al alfil.",
+          "15": "8.dxc5 provoca ...Axc5 y deja el alfil negro en una casilla donde luego se le puede atacar.",
+          "17": "9.b4 gana espacio y tiempo atacando el alfil de c5, y abre la diagonal para el alfil de c1 vía b2.",
+          "19": "10.Ab2 coloca el alfil de dama en una diagonal larga apuntando a g7, completando el desarrollo.",
+          "20": "10...O-O pone el rey a salvo, aunque las blancas conservan más espacio en el flanco de dama."
         }
       },
       {
         "name": "Zukertort con b3",
         "group": "Zukertort",
+        "idea": "En el Colle-Zukertort el alfil de dama sale por b2 con b3 y las blancas preparan Ce5 y f4 para un ataque en el flanco de rey. Es una apertura de plan: mejora el desarrollo y el espacio para atacar al rey enrocado. Las negras deben vigilar e5 y buscar contrajuego con ...b6 y ...Ab7.",
         "moves": [
           "d4",
           "d5",
@@ -1675,13 +1922,17 @@
           "Bb7"
         ],
         "notes": {
-          "9": "El alfil de dama va a b2 en lugar de quedar encerrado.",
-          "19": "Ne5 + f4: la receta del ataque Zukertort."
+          "9": "5.b3 permite colocar el alfil de dama en b2, donde ayuda a la ruptura e4 y apunta al flanco de rey.",
+          "11": "6.O-O pone el rey a salvo y deja listas las piezas para el plan de ataque.",
+          "13": "7.Ab2 desarrolla el alfil a su diagonal larga, sin obstáculos por el peón de e3.",
+          "17": "9.Ce5 coloca el caballo en una casilla fuerte, apoyada por d4, y prepara f4 para reforzarlo.",
+          "19": "10.f4 refuerza el caballo de e5 y abre camino al ataque en el flanco de rey."
         }
       },
       {
         "name": "...Ag4",
         "group": "Contra alfil activo",
+        "idea": "Cuando las negras sacan el alfil con ...Ag4, las blancas cambian el esquema: juegan c4 en lugar de c3 y usan Cc3 para presionar el centro. Con h3 y Db3 buscan aprovechar que el alfil dejó el flanco de dama, atacando b7. Las negras deben cuidar b7 y mantener su alfil a salvo.",
         "moves": [
           "d4",
           "d5",
@@ -1699,13 +1950,17 @@
           "Qb6"
         ],
         "notes": {
-          "7": "Cuando el alfil negro sale, c4 es mejor que c3.",
-          "13": "Se atacan los peones que el alfil dejó."
+          "6": "3...Ag4 saca el alfil antes de e6 y clava el caballo de f3; es la razón por la que c3 deja de ser lo mejor.",
+          "7": "4.c4 ataca el centro negro con un peón y busca ventaja de espacio, aprovechando que el alfil negro está fuera.",
+          "9": "5.Cc3 refuerza el centro y aumenta la presión sobre d5, pieza clave para las negras.",
+          "11": "6.h3 pregunta al alfil de g4: si se cambia, las blancas obtienen la pareja de alfiles.",
+          "13": "7.Db3 ataca b7 y d5 a la vez, aprovechando que el alfil negro abandonó la defensa del flanco de dama."
         }
       },
       {
         "name": "...Af5",
         "group": "Contra alfil activo",
+        "idea": "Contra ...Af5 las blancas juegan c4 y Ch4 para perseguir al alfil activo y quedarse con la pareja de alfiles. Es una forma de mejorar la posición ganando tiempo: el alfil negro debe retirarse o cambiarse. El precio es que las negras reciben peones doblados en g6 pero ganan la columna h.",
         "moves": [
           "d4",
           "d5",
@@ -1724,12 +1979,17 @@
           "Bd2"
         ],
         "notes": {
-          "11": "Se persigue al alfil para quedarse con la pareja."
+          "7": "4.c4 es mejor que c3 aquí: ataca el centro negro y prepara Cc3 para presionar d5.",
+          "9": "5.Cc3 desarrolla el caballo y aumenta la presión sobre d5; el centro negro queda más tenso.",
+          "11": "6.Ch4 ataca el alfil de f5 y obliga a las negras a decidir entre retirarlo o cambiarlo.",
+          "13": "7.Cxg6 cambia el caballo por el alfil para quedarse con la pareja de alfiles.",
+          "15": "8.Ad2 completa el desarrollo del alfil y prepara el enroque, con la pareja de alfiles como ventaja."
         }
       },
       {
         "name": "Fianchetto de rey",
         "group": "Contra la India",
+        "idea": "Contra la defensa india con fianchetto, las blancas montan el esquema del Colle con Ad3, c3 y Cbd2 y apuntan a la ruptura e4. Las negras tienen su propio plan con ...d6, ...Cbd7 y ...e5 para disputar el centro. La clave es quién domina el centro: las blancas buscan abrirlo con e4.",
         "moves": [
           "d4",
           "Nf6",
@@ -1748,7 +2008,11 @@
           "e4"
         ],
         "notes": {
-          "15": "Se disputa el centro de frente."
+          "7": "4.Ad3 coloca el alfil en la diagonal activa, y contrasta con el alfil negro que apunta a d4 desde g7.",
+          "9": "5.O-O pone el rey a salvo antes de decidir el plan central.",
+          "11": "6.c3 sostiene d4 y se prepara para el desarrollo de Cbd2 con la ruptura e4.",
+          "14": "7...e5 es el contraplan negro: disputa el centro con un peón y pone a prueba el esquema blanco.",
+          "15": "8.e4 disputa el centro de frente y evita que las negras se queden con más espacio."
         }
       }
     ]
@@ -1771,6 +2035,7 @@
     "lines": [
       {
         "name": "Gambito de Dama Rehusado",
+        "idea": "Las blancas ofrecen un peón con 2.c4 para desviar el peón d5 negro y ganar presión sobre el centro. Aquí las negras lo rehúsan con ...e6, una estructura sólida. El plan blanco es clavar el caballo f6 con Ag5, completar el desarrollo y colocar la torre en c1 para jugar contra la columna c; las negras buscan liberarse con ...c5 o ...c6.",
         "moves": [
           "d4",
           "d5",
@@ -1786,15 +2051,18 @@
           "Nbd7",
           "Rc1"
         ],
+        "group": "Rehusado",
         "notes": {
-          "3": "2.c4: el gambito.",
-          "4": "2...e6 rehúsa y mantiene d5.",
-          "7": "4.Ag5 clava el caballo."
-        },
-        "group": "Rehusado"
+          "5": "3.Cc3 desarrolla una pieza y aumenta la presión sobre d5, la casilla que las negras deben defender.",
+          "7": "4.Ag5 clava el caballo f6 contra la dama y aumenta la presión sobre d5; es el desarrollo más activo del alfil de casillas negras.",
+          "8": "4...Ae7 rompe la clavada y prepara el enroque, manteniendo la estructura compacta.",
+          "9": "5.e3 abre la diagonal del alfil de f1 y refuerza el centro con d4, asegurando una posición sólida.",
+          "13": "7.Tc1 coloca la torre en la columna c, anticipando la tensión del peón c4 y la apertura de esa columna tras un futuro cxd5."
+        }
       },
       {
         "name": "Gambito de Dama Aceptado",
+        "idea": "En el Gambito aceptado las negras capturan 2...dxc4 y se quedan con el peón extra, pero ceden el centro. Las blancas no tienen prisa por recuperarlo: desarrollan piezas, juegan e3 y Axc4 y se quedan con espacio y buen desarrollo. Las negras deben devolver el peón a tiempo, por ejemplo con ...c5 o ...a6 y ...b5, para liberar su juego.",
         "moves": [
           "d4",
           "d5",
@@ -1809,15 +2077,20 @@
           "O-O",
           "a6"
         ],
+        "group": "Aceptado",
         "notes": {
-          "4": "2...dxc4 acepta, pero no intentará conservar el peón.",
-          "9": "5.Axc4: el peón se recupera."
-        },
-        "group": "Aceptado"
+          "4": "2...dxc4 acepta el gambito: gana un peón, pero deja a las blancas controlar el centro con e4 si las negras se descuidan.",
+          "5": "3.Cf3 desarrolla sin prisa; el peón c4 se recuperará, ya que las negras no pueden defenderlo fácilmente.",
+          "7": "4.e3 abre la diagonal del alfil de f1 para recuperar el peón en c4 y prepara el desarrollo.",
+          "9": "5.Axc4 recupera el peón y coloca el alfil en una diagonal activa hacia el flanco de rey negro.",
+          "10": "5...c5 es la idea clásica de las negras: contraataca el peón d4 y busca liberar su posición.",
+          "12": "6...a6 prepara ...b5 para expulsar al alfil de c4 y acelerar el desarrollo del alfil c8."
+        }
       },
       {
         "name": "Variante del cambio",
         "group": "Rehusado",
+        "idea": "Las blancas resuelven la tensión central con cxd5 y fijan una estructura asimétrica: peones negros en d5 y c6 frente al peón blanco en d4. El plan típico es el ataque de minorías (b4-b5 contra el flanco de dama) o el avance e4 en el centro. Las negras buscan jugar con ...Cf8-e6/g6 y atacar con ...Ad6 y ...g6 para activar sus piezas.",
         "moves": [
           "d4",
           "d5",
@@ -1841,13 +2114,17 @@
           "Nf8"
         ],
         "notes": {
-          "8": "Estructura Carlsbad: plan de ataque de minorías con b4-b5.",
-          "20": "El caballo en f8 protege h7."
+          "7": "4.cxd5 cambia el peón c4 por el de d5, creando una estructura de peones asimétrica y despejando el camino para la presión en la columna c.",
+          "9": "5.Ag5 clava el caballo f6 y desarrolla el alfil fuera de la cadena de peones antes de jugar e3.",
+          "13": "7.Ad3 desarrolla el alfil y prepara el enroque; apunta hacia h7 por si hay posibilidad de ataque.",
+          "15": "8.Dc2 prepara el enroque largo o el ataque de minorías con b4; también refuerza el control de e4.",
+          "17": "9.Cge2 libera la columna f y mantiene la presión en el centro, sin bloquear el alfil g5."
         }
       },
       {
         "name": "Tartakower",
         "group": "Rehusado",
+        "idea": "Es una defensa del Gambito rehusado donde las negras juegan ...h6 y ...b6 para fianquetear el alfil c8 a b7. Las blancas pueden cambiar sus alfiles y clavar o presionar en d5 con cxd5. Las negras buscan igualdad con la apertura de la diagonal del alfil de dama, y las blancas se quedan con una pequeña ventaja de espacio.",
         "moves": [
           "d4",
           "d5",
@@ -1871,12 +2148,17 @@
           "exd5"
         ],
         "notes": {
-          "14": "...b6 busca activar el alfil de casillas claras."
+          "12": "6...h6 pregunta al alfil g5, ya que le obliga a decidir si retira o cambia.",
+          "13": "7.Ah4 mantiene la clavada sobre f6 y rehúsa el cambio, aunque da a las negras tiempo para su plan.",
+          "14": "7...b6 prepara el desarrollo del alfil c8 en b7 y es la marca de esta variante.",
+          "15": "8.cxd5 cambia peones para aliviar la presión sobre c4 y obligar a las negras a recapturar.",
+          "17": "9.Axe7 elimina el alfil negro de casillas negras y suaviza el peligro de la clavada."
         }
       },
       {
         "name": "Defensa Lasker",
         "group": "Rehusado",
+        "idea": "La defensa Lasker pretende aliviar el juego negro cambiando piezas: tras ...Ce4 se intercambian los alfiles y un caballo, lo que reduce la presión blanca. Las negras acaban con una posición algo pasiva pero sólida. Las blancas intentan sacar partido a su ventaja de espacio con Tc1 y la apertura de la columna c.",
         "moves": [
           "d4",
           "d5",
@@ -1898,12 +2180,17 @@
           "c6"
         ],
         "notes": {
-          "14": "Simplificar alivia la falta de espacio."
+          "14": "7...Ce4 es la idea de Lasker: lleva el caballo al centro para forzar cambios de piezas y aliviar la falta de espacio de las negras.",
+          "15": "8.Axe7 elimina al alfil de casillas negras; el cambio de piezas reduce el espacio disponible de ambos bandos.",
+          "16": "8...Dxe7 recupera con la dama, que queda bien colocada en e7 detrás del peón de rey.",
+          "17": "9.Tc1 coloca la torre en la columna c, anticipando el cambio de caballos y la apertura de columnas.",
+          "18": "9...c6 refuerza el centro negro y prepara ...Cxc3 o ...dxc4 para liberar la posición."
         }
       },
       {
         "name": "Cambridge Springs",
         "group": "Rehusado",
+        "idea": "En esta variante las negras evitan ...Ae7 y juegan ...Cbd7 para preparar ...c6 y ...Da5, atacando el caballo c3 y clavándolo contra el alfil g5. Es una trampa posicional: las blancas deben cuidar el caballo c3. Si las blancas juegan cxd5, las negras recuperan con ...Cxd5 y ganan tiempo con ataques sobre el caballo c3.",
         "moves": [
           "d4",
           "d5",
@@ -1922,12 +2209,17 @@
           "Qd2"
         ],
         "notes": {
-          "12": "...Da5 clava el caballo de c3."
+          "8": "4...Cbd7 es la marca de la variante: permite ...Da5 sin que el caballo f6 quede sin protección.",
+          "10": "5...c6 prepara la salida de la dama a a5 y refuerza el centro.",
+          "12": "6...Da5 clava el caballo c3 contra la torre y es la jugada que da nombre a la variante, amenazando ...Ce4 o ...dxc4.",
+          "14": "7...Cxd5 recupera el peón y amenaza ...Cxc3 seguido de ...Ab4 o ...Axc3 aprovechando la clavada.",
+          "15": "8.Dd2 es la defensa precisa: protege el caballo c3 y evita las ideas de ganar material con ...Ab4."
         }
       },
       {
         "name": "Defensa Tarrasch",
         "group": "Rehusado",
+        "idea": "La defensa Tarrasch contrarresta con ...c5 y acepta un peón aislado en d5 a cambio de piezas activas y libertad de movimiento. Las blancas, con g3 y Ag2, presionan sobre d5 buscando bloquear el peón; las negras buscan actividad y ataque de piezas para compensar la debilidad estructural.",
         "moves": [
           "d4",
           "d5",
@@ -1948,13 +2240,17 @@
           "Bg5"
         ],
         "notes": {
-          "6": "Las negras aceptan un peón aislado a cambio de actividad.",
-          "13": "El alfil en g2 presiona d5."
+          "6": "3...c5 es la marca de la Tarrasch: ataca el centro blanco inmediatamente, a costa de debilitar d5.",
+          "7": "4.cxd5 abre la posición y obliga a las negras a decidir cómo recapturar, definiendo la estructura de peón aislado.",
+          "8": "4...exd5 deja un peón aislado en d5, pero a cambio las piezas negras ganan mucha actividad.",
+          "11": "6.g3 prepara el fianqueto del alfil en g2 para presionar el peón d5 desde lejos, sin facilitar el juego de piezas negro.",
+          "17": "9.Ag5 clava el caballo f6 y aumenta la presión sobre d5, el punto débil de la estructura negra."
         }
       },
       {
         "name": "Línea principal",
         "group": "Eslava",
+        "idea": "En el Gambito de Dama eslavo las negras defienden d5 con ...c6 y se quedan con el alfil de casillas blancas libre. Tras ...dxc4 y ...Af5 desarrollan el alfil fuera de la cadena de peones. Las blancas recuperan el peón con e3 y Axc4, buscando mejor desarrollo y espacio.",
         "moves": [
           "d4",
           "d5",
@@ -1975,13 +2271,17 @@
           "Qe2"
         ],
         "notes": {
-          "9": "a4 impide ...b5.",
-          "10": "El alfil de dama sale antes de ...e6: la gran virtud de la Eslava."
+          "4": "2...c6 defiende d5 sin bloquear el alfil c8; es la idea de la defensa eslava.",
+          "8": "4...dxc4 captura el peón de gambito con la idea de apoyarlo con ...b5, sin cerrar al alfil de casillas blancas.",
+          "9": "5.a4 evita ...b5 y asegura que el peón c4 se recupere: es la jugada clave de la variante.",
+          "10": "5...Af5 desarrolla el alfil de casillas blancas fuera de la cadena de peones, antes de ...e6.",
+          "13": "7.Axc4 recupera el peón y coloca el alfil en una buena diagonal; el desarrollo blanco supera al negro."
         }
       },
       {
         "name": "Semieslava Merano",
         "group": "Eslava",
+        "idea": "En el Semieslavo Merano las negras mantienen ...e6 y ...c6 y esperan para capturar el peón c4 en el momento en que el alfil blanco ya está en d3. Esto da a las blancas un tempo menos de desarrollo en el flanco de rey, pero las negras ganan espacio con ...b5. Después de e4 y ...c5 la partida se vuelve muy táctica.",
         "moves": [
           "d4",
           "d5",
@@ -2003,12 +2303,17 @@
           "c5"
         ],
         "notes": {
-          "17": "Carrera: centro blanco contra flanco de dama negro."
+          "8": "4...e6 construye la estructura semieslava, sólida pero que encierra el alfil c8 por ahora.",
+          "11": "6.Ad3 prepara e4 y espera a que las negras capturen en c4 para ganar un tempo.",
+          "12": "6...dxc4 captura el peón de gambito tras haber forzado al alfil a d3, y con ...b5 se defenderá el peón extra.",
+          "14": "7...b5 defiende el peón capturado y gana espacio en el flanco de dama; es la jugada que define la variante Merano.",
+          "17": "9.e4 es el avance central que busca aprovechar el desarrollo y atacar antes de que las negras se organicen."
         }
       },
       {
         "name": "Contragambito Albin",
         "group": "Gambitos y trampas",
+        "idea": "El contragambito Albin responde al Gambito de Dama con ...e5, un golpe agresivo que busca desorganizar el centro blanco. Las negras ganan espacio con un peón avanzado en d4 que las blancas deben atacar, mientras las negras buscan actividad de piezas a cambio de un peón. Las blancas deben desarrollarse con cuidado, pues un descuido les puede costar caro.",
         "moves": [
           "d4",
           "d5",
@@ -2024,13 +2329,17 @@
           "Qd7"
         ],
         "notes": {
-          "6": "El peón de d4 estorba el desarrollo blanco.",
-          "9": "El fianchetto es la receta segura."
+          "4": "2...e5 es el contragambito: ataca el peón d4 y busca iniciativa a costa de un peón.",
+          "5": "3.dxe5 acepta el gambito; las negras obtienen un peón avanzado en d4 que cuesta defender.",
+          "6": "3...d4 es la idea clave: gana espacio y cuña un peón en el centro, dificultando el desarrollo blanco.",
+          "7": "4.Cf3 desarrolla y protege el centro, además de preparar la presión sobre d4.",
+          "10": "5...Ae6 apoya el peón d4 y desarrolla el alfil, preparando ...Dd7 y el enroque largo."
         }
       },
       {
         "name": "Trampa Lasker (Albin)",
         "group": "Gambitos y trampas",
+        "idea": "Es una trampa del Albin: si las blancas juegan 4.e3 sin cuidar su desarrollo, las negras sacrifican con ...dxe3 y ...exf2+ y promocionan a caballo en g1 con jaque. Muestra que abrir líneas demasiado pronto contra el peón avanzado en d4 es peligroso. Las blancas deben preferir un desarrollo tranquilo con Cf3 o a3 antes que e3.",
         "moves": [
           "d4",
           "d5",
@@ -2050,13 +2359,18 @@
           "Qh4+"
         ],
         "notes": {
-          "7": "4.e3 es el error que activa la trampa.",
-          "14": "¡Coronación en caballo!"
+          "7": "4.e3 es el error: abre líneas ante el peón avanzado d4 y permite el sacrificio negro.",
+          "8": "4...Ab4+ da jaque y empieza la secuencia táctica, obligando a las blancas a responder.",
+          "10": "5...dxe3 ataca f2 y abre la columna d: las negras entregan material para destrozar el enroque blanco.",
+          "12": "6...exf2+ es el punto de la trampa: el peón da jaque y amenaza capturar el caballo g1.",
+          "14": "7...fxg1=C+ es la sorpresa, una subpromoción a caballo que da jaque al rey blanco.",
+          "16": "8...Dh4+ termina la secuencia: el rey blanco queda expuesto y las negras tienen gran ventaja."
         }
       },
       {
         "name": "Trampa del elefante",
         "group": "Gambitos y trampas",
+        "idea": "La trampa del elefante es un cebo que ponen las negras. Tras 4...Cbd7 y 5.cxd5 exd5, capturar 6.Cxd5? parece ganar un peón porque el caballo de f6 está clavado contra la dama, pero 6...Cxd5! 7.Axd8 Ab4+ 8.Dd2 Axd2+ 9.Rxd2 Rxd8 deja a las negras con una pieza por un peón. Con blancas, no tomes en d5: sigue con Cf3 y desarrolla con normalidad.",
         "moves": [
           "d4",
           "d5",
@@ -2078,8 +2392,11 @@
           "Kxd8"
         ],
         "notes": {
-          "11": "Parece ganar un peón porque el caballo está clavado...",
-          "14": "...pero el jaque recupera la dama y las negras quedan con pieza de más."
+          "8": "4...Cbd7 prepara la trampa: el caballo de f6 está clavado por Ag5 contra la dama, pero la clavada es solo aparente.",
+          "9": "5.cxd5 abre el centro y obliga a las negras a recapturar.",
+          "11": "6.Cxd5? es el error: gana un peón y parece aprovechar la clavada, pero cae en la trampa.",
+          "12": "6...Cxd5! el caballo clavado captura igualmente: si las blancas toman la dama, las negras recuperan con ventaja.",
+          "13": "7.Axd8 Ab4+ 8.Dd2 Axd2+ 9.Rxd2 Rxd8: las blancas ganan la dama pero las negras la recuperan y quedan con una pieza por un peón."
         }
       }
     ]

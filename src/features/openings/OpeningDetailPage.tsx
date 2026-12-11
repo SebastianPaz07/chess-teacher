@@ -91,6 +91,11 @@ export function OpeningDetailPage() {
             </p>
             <Button size="sm" variant="ghost" icon="next" onClick={() => goTo(order[position + 1])} disabled={position >= order.length - 1} aria-label="Línea siguiente" />
           </div>
+          {line.idea && (
+            <Card tone="primary" icon="sparkle" title="¿Por qué esta variante?" style={{ marginBottom: 12 }}>
+              <p style={{ margin: 0 }}>{line.idea}</p>
+            </Card>
+          )}
           {mode === 'ver' && daily.fromDaily && (
             <Card tone="primary" icon="book-open" title="Paso 1: estudia la línea" style={{ marginBottom: 12 }}>
               <p className="muted" style={{ margin: 0 }}>

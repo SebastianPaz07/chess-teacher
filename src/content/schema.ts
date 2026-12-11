@@ -109,6 +109,8 @@ export const OpeningLineSchema = z.object({
   name: z.string(),
   /** Variante a la que pertenece: las líneas se muestran agrupadas por ella */
   group: z.string().optional(),
+  /** Por qué se juega la variante: qué amenaza o qué mejora busca y el plan que sigue */
+  idea: z.string().optional(),
   moves: z.array(z.string()).min(1),
   notes: z.record(z.string()).default({}),
 });
