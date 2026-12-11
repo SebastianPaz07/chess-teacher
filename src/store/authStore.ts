@@ -12,6 +12,8 @@ interface AuthState {
   init: () => Promise<void>;
   /** `next`: a dónde ir al abrir el enlace (p. ej. una invitación a un club) */
   signInWithMagicLink: (email: string, next?: string) => Promise<void>;
+  /** Entra con el código de 6 dígitos del correo (sirve en la app instalada, donde el enlace no abre) */
+  verifyCode: (email: string, code: string) => Promise<void>;
   /** Devuelve false si falta confirmar el correo */
   signInWithPassword: (email: string, password: string) => Promise<boolean>;
   /** Devuelve true si la cuenta quedó activa; false si falta confirmar el correo */
@@ -95,6 +97,11 @@ export const useAuthStore = create<AuthState>()((set) => ({
   signInWithMagicLink: async (email, next) => {
     const sb = need();
     await run(() => sb.auth.signInWithOtp({ email, options: { emailRedirectTo: emailRedirectTo(next) } }));
+  },
+
+  verifyCode: async (email, code) => {
+    const sb = need();
+    await run(() => sb.auth.verifyOtp({ email, token: code.trim(), type: 'email' }));
   },
 
   signInWithPassword: async (email, password) => {

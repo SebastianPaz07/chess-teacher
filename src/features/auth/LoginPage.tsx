@@ -4,6 +4,7 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { Button, Card } from '@/components/ui';
 import { Icon } from '@/components/ui/Icon';
 import { clubRepo } from '@/services/club';
+import { isInstalled } from '@/features/install/installPrompt';
 import { useAuthStore } from '@/store/authStore';
 import { useClubStore } from '@/store/clubStore';
 import styles from '@/features/club/club.module.css';
@@ -36,7 +37,7 @@ export function LoginPage() {
   const refresh = useClubStore((s) => s.refresh);
   const wantsSignup = params.get('registro') === '1';
   // «Ya tengo cuenta» (app recién instalada): con contraseña se entra aquí mismo, el enlace abriría el navegador
-  const [mode, setMode] = useState<Mode>(wantsSignup || params.get('cuenta') === '1' ? 'password' : 'link');
+  const [mode, setMode] = useState<Mode>(wantsSignup || params.get('cuenta') === '1' || isInstalled() ? 'password' : 'link');
   const [creating, setCreating] = useState(wantsSignup);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -44,6 +45,7 @@ export function LoginPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(linkError);
   const [resent, setResent] = useState(false);
+  const [code, setCode] = useState('');
 
   useEffect(() => {
     void useAuthStore.getState().init();
@@ -97,6 +99,11 @@ export function LoginPage() {
       await auth.resendConfirmation(email, forced ? next : undefined);
       setResent(true);
     });
+  };
+
+  const submitCode = (e: FormEvent) => {
+    e.preventDefault();
+    void guard(() => auth.verifyCode(email, code));
   };
 
   const forgot = () => {
@@ -179,6 +186,18 @@ export function LoginPage() {
                   Abrir el enlace (demo)
                 </Button>
               </>
+            )}
+            {step === 'sent-link' && auth.enabled && (
+              <form className="stack" onSubmit={submitCode}>
+                <label className={styles.field}>
+                  <span>¿Estás en la app instalada? Escribe el código del correo</span>
+                  <input inputMode="numeric" autoComplete="one-time-code" maxLength={10} value={code} onChange={(e) => setCode(e.target.value)} placeholder="123456" />
+                </label>
+                {errorLine}
+                <Button type="submit" block loading={busy} disabled={code.trim().length < 6}>
+                  Entrar con el código
+                </Button>
+              </form>
             )}
             {step === 'sent-confirm' && (
               <>
