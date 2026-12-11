@@ -3,11 +3,13 @@ import { useParams } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Badge, Button, Card, EmptyState, Loader } from '@/components/ui';
 import { Icon } from '@/components/ui/Icon';
+import { challengeLabel, isMemoryKind } from '@/services/club/challenges';
 import { clubRepo, type Challenge, type MemberSummary } from '@/services/club';
 import { useClubStore } from '@/store/clubStore';
 import { celebrate } from '@/features/gamification/components/RewardsCenter';
 import { Avatar } from './components/Avatar';
 import { ChallengeRunner } from './components/ChallengeRunner';
+import { MemoryRunner } from './components/MemoryRunner';
 import { NewChallengeModal } from './components/Challenges';
 import { formatMs, timeLeft } from './format';
 import { ClubGate } from './ClubGate';
@@ -43,11 +45,12 @@ function ChallengeView() {
   const title = `Reto contra ${rival?.member.name ?? 'tu compañero'}`;
 
   if (c.status === 'open' && !mine) {
+    const Runner = isMemoryKind(c.kind) ? MemoryRunner : ChallengeRunner;
     return (
-      <ChallengeRunner
+      <Runner
         puzzleIds={c.puzzleIds}
         kind={c.kind}
-        intro={<PageHeader icon="sword" eyebrow={c.kind === 'rush' ? 'Rush de 3 minutos' : `${c.puzzleIds.length} ejercicios`} title={title} subtitle={`${c.challengerId === meId ? 'Lanzaste el reto.' : `${rival?.member.name} te retó.`} ${timeLeft(c.expiresAt)} para jugarlo.`} />}
+        intro={<PageHeader icon="sword" eyebrow={challengeLabel(c)} title={title} subtitle={`${c.challengerId === meId ? 'Lanzaste el reto.' : `${rival?.member.name} te retó.`} ${timeLeft(c.expiresAt)} para jugarlo.`} />}
         side={rival && <RivalCard rival={rival} />}
         onDone={async (r) => {
           try {
@@ -68,7 +71,7 @@ function ChallengeView() {
 
   return (
     <div className="stack" style={{ maxWidth: 640, margin: '0 auto', width: '100%' }}>
-      <PageHeader icon="sword" title={title} subtitle={c.kind === 'rush' ? 'Rush de 3 minutos' : `${c.puzzleIds.length} ejercicios`} />
+      <PageHeader icon="sword" title={title} subtitle={challengeLabel(c)} />
       {error && <p style={{ color: 'var(--color-danger)' }}>{error}</p>}
       <ResultCard c={c} meId={meId} byId={byId} />
       <div className="row">
@@ -90,7 +93,7 @@ function RivalCard({ rival }: { rival: MemberSummary }) {
   return (
     <Card title={rival.member.name} icon={<Avatar avatar={rival.member.avatar} name={rival.member.name} size={32} />} subtitle={`Rating ${rival.stats.rating} · nivel ${rival.stats.level}`}>
       <p className="muted" style={{ margin: 0 }}>
-        Juega exactamente estos mismos ejercicios. Su resultado se revela cuando termines.
+        Juega exactamente lo mismo que tú. Su resultado se revela cuando termines.
       </p>
     </Card>
   );
@@ -108,7 +111,7 @@ function ResultCard({ c, meId, byId }: { c: Challenge; meId: string; byId: Map<s
   const outcome = !done ? 'wait' : won ? 'win' : lost ? 'lose' : 'draw';
   const headline =
     c.status === 'open' ? `Esperando a ${rival?.name ?? 'tu rival'}` : done ? (won ? '¡Ganaste el reto!' : c.winnerId === null ? 'Empate' : `Ganó ${rival?.name}`) : c.status === 'declined' ? 'Reto rechazado' : 'El reto venció';
-  const eyebrow = `${c.kind === 'rush' ? 'Rush de 3 min' : `${c.puzzleIds.length} ejercicios`} · ${done ? 'Reto terminado' : c.status === 'open' ? 'En juego' : 'Cerrado'}`;
+  const eyebrow = `${challengeLabel(c)} · ${done ? 'Reto terminado' : c.status === 'open' ? 'En juego' : 'Cerrado'}`;
   const total = c.kind === 'puzzles' ? c.puzzleIds.length : undefined;
   const showTheirs = Boolean(theirs && (mine || done));
 

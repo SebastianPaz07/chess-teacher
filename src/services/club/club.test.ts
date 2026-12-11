@@ -283,3 +283,17 @@ describe('repositorio demo', () => {
     await expect(repo.setMemberRole('bot-mateo', 'manager')).rejects.toThrow(/organizador/);
   });
 });
+
+describe('retos de memoria', () => {
+  const pool = [6, 10, 14, 30].map((n, i) => ({ id: `p${i}`, rating: 900, solution: ['e4'], fen: `${'p'.repeat(n)} w - - 0 1` }));
+
+  it('posiciones: tres rondas de más a menos fáciles, las mismas con la misma semilla', () => {
+    expect(pickChallengePuzzles(pool, 'posiciones', 800, 900, 's')).toEqual(['p0', 'p1', 'p2']);
+  });
+
+  it('jugadas: tres secuencias de la colección', () => {
+    const ids = pickChallengePuzzles(pool, 'jugadas', 800, 900, 's');
+    expect(ids).toHaveLength(3);
+    expect(pickChallengePuzzles(pool, 'jugadas', 1500, 1500, 's')).toEqual(ids);
+  });
+});

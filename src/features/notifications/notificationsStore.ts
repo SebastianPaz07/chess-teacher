@@ -1,3 +1,4 @@
+import { challengeLabel } from '@/services/club/challenges';
 import { create } from 'zustand';
 import { clubRepo, type Challenge, type FeedItem, type MemberSummary, type WallReply } from '@/services/club';
 
@@ -62,7 +63,7 @@ function build(meId: string, members: MemberSummary[], challenges: Challenge[], 
   for (const c of challenges) {
     const rivalId = c.challengerId === meId ? c.opponentId : c.challengerId;
     const mine = c.results.find((r) => r.memberId === meId);
-    const kind = c.kind === 'rush' ? 'Rush de 3 min' : `${c.puzzleIds.length} ejercicios`;
+    const kind = challengeLabel(c);
     if (c.status === 'open' && c.opponentId === meId && !mine) {
       out.push({ id: `ch-new-${c.id}`, icon: 'sword', title: `${who(rivalId)} te retó`, detail: `${kind} · por jugar`, at: c.createdAt, to: `/club/reto/${c.id}`, action: true });
     } else if (c.status === 'done' && mine) {

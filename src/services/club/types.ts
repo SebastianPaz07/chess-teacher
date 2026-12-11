@@ -97,7 +97,7 @@ export interface WallReply extends FeedComment {
   onMine: boolean;
 }
 
-export type ChallengeKind = 'puzzles' | 'rush';
+export type ChallengeKind = 'puzzles' | 'rush' | 'posiciones' | 'jugadas';
 export type ChallengeStatus = 'open' | 'done' | 'declined' | 'expired';
 
 export interface ChallengeResult {

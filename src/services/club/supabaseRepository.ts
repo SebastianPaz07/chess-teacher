@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { addDays, toDateKey, weekStart } from '@/lib/date';
 import { storage } from '@/services/storage/localStorageAdapter';
 import { emptyStats } from './bots';
-import { pickChallengePuzzles, pickWeeklyPuzzles } from './challenges';
+import { challengeLabel, pickChallengePuzzles, pickWeeklyPuzzles } from './challenges';
 import type { ClubRepository, MyProfile } from './ClubRepository';
 import { cleanWallText, computeLeaderboard, sumActivity, visibleStreak, weeklyGoal, type LeaderInput } from './logic';
 import { createRequestCache } from './requestCache';
@@ -578,7 +578,7 @@ export function createSupabaseRepository(deps: SupabaseDeps): ClubRepository {
       const id = await me();
       if (opponentId === id) throw new Error('No puedes retarte a ti mismo');
       const mine = await fetchChallenges((q) => q.eq('challenger_id', id).eq('opponent_id', opponentId).eq('status', 'open'));
-      const dup = mine.find((c) => c.status === 'open' && !c.results.some((r) => r.memberId === id));
+      const dup = mine.find((c) => c.status === 'open' && c.kind === kind && !c.results.some((r) => r.memberId === id));
       if (dup) return dup;
       const ratings = unwrap(await sb.from('player_stats').select('user_id, rating').in('user_id', [id, opponentId])) as Row[];
       const rating = (u: string, fallback: number) => ratings.find((r) => r.user_id === u)?.rating ?? fallback;
@@ -587,14 +587,15 @@ export function createSupabaseRepository(deps: SupabaseDeps): ClubRepository {
       const puzzleIds = pickChallengePuzzles(pool, kind, rating(id, 800), rating(opponentId, 1000), challengeId);
       if (puzzleIds.length === 0) throw new Error('No hay ejercicios disponibles para el reto');
       const expires = new Date(deps.now().getTime() + CHALLENGE_TTL_HOURS * 3_600_000).toISOString();
-      const row = unwrap(
-        await sb
+      const inserted = await sb
           .from('challenges')
           .insert({ id: challengeId, club_id: club.id, challenger_id: id, opponent_id: opponentId, kind, puzzle_ids: puzzleIds, rematch_of: rematchOf ?? null, expires_at: expires })
           .select('*')
-          .single(),
-      );
-      await postFeedRow(club.id, id, 'challenge', 'sword', `retó a ${await memberName(opponentId)} (${kind === 'rush' ? 'rush de 3 min' : '5 ejercicios'})`);
+          .single();
+      // La base solo admite los retos de memoria con la migración 20261211000000
+      if (inserted.error?.message.includes('challenges_kind_check')) throw new Error('Los retos de memoria aún no están activados en la base de datos.');
+      const row = unwrap(inserted);
+      await postFeedRow(club.id, id, 'challenge', 'sword', `retó a ${await memberName(opponentId)} (${challengeLabel({ kind }).toLowerCase()})`);
       notify();
       return toChallenge(row, []);
     },

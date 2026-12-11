@@ -24,6 +24,8 @@ interface LineTrainerProps {
   fen?: string;
   /** `false`: la flecha solo sale si se pide */
   autoHint?: boolean;
+  /** Sin el botón «Mostrar jugada» (retos) */
+  noHelp?: boolean;
   /** Bando que juega el alumno; `both`: mueve los dos (aprenderse una partida entera) */
   side: 'w' | 'b' | 'both';
   /** Lado del tablero que queda abajo (por defecto, el del alumno) */
@@ -40,7 +42,7 @@ interface LineTrainerProps {
 const turnOf = (ply: number) => (ply % 2 === 0 ? 'w' : 'b');
 
 /** Entrenador de líneas: el alumno juega (hay que acertar para avanzar) y, si juega un bando, el rival responde solo. */
-export function LineTrainer({ moves, fen: startFen = START_FEN, autoHint = true, side, orientation, notes = {}, startPly = 0, feedbackFirst, onFinish, maxWidth }: LineTrainerProps) {
+export function LineTrainer({ moves, fen: startFen = START_FEN, autoHint = true, noHelp, side, orientation, notes = {}, startPly = 0, feedbackFirst, onFinish, maxWidth }: LineTrainerProps) {
   const [initial] = useState(() => {
     const c = new Chess(startFen);
     for (const san of moves.slice(0, startPly)) trySan(c, san);
@@ -143,7 +145,7 @@ export function LineTrainer({ moves, fen: startFen = START_FEN, autoHint = true,
       {note && !message && <p className={styles.note}>{note}</p>}
     </>
   );
-  const help = isPlayerTurn && (
+  const help = isPlayerTurn && !noHelp && (
     <div className={styles.controls}>
       <Button size="sm" variant="ghost" onClick={() => { setRevealed(true); setHelped(true); }}>
         Mostrar jugada{hintArrow ? `: ${toSpanishSan(moves[ply])}` : ''}

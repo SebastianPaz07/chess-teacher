@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Badge, Button, EmptyState, Modal, Skeleton } from '@/components/ui';
 import { Icon } from '@/components/ui/Icon';
+import { challengeLabel, isMemoryKind } from '@/services/club/challenges';
 import { clubRepo, type Challenge, type ChallengeKind, type MemberSummary } from '@/services/club';
 import { useClubStore } from '@/store/clubStore';
 import { formatMs, timeAgo, timeLeft } from '../format';
@@ -26,7 +27,7 @@ export function ChallengeItem({ c, meId, members, onRematch }: ItemProps) {
   const mine = c.results.find((r) => r.memberId === meId);
   const theirs = c.results.find((r) => r.memberId === rivalId);
   const iChallenged = c.challengerId === meId;
-  const kindLabel = c.kind === 'rush' ? 'Rush 3 min' : `${c.puzzleIds.length} ejercicios`;
+  const kindLabel = challengeLabel(c);
   // El resultado del rival solo se ve cuando ya jugaste
   const showTheirs = Boolean(mine) || c.status === 'done';
 
@@ -51,7 +52,7 @@ export function ChallengeItem({ c, meId, members, onRematch }: ItemProps) {
         </span>
       </div>
       <div className={styles.challengeActions}>
-        <Badge tone={c.kind === 'rush' ? 'accent' : 'primary'} icon={c.kind === 'rush' ? 'lightning' : 'puzzle'}>
+        <Badge tone={c.kind === 'rush' ? 'accent' : 'primary'} icon={c.kind === 'rush' ? 'lightning' : isMemoryKind(c.kind) ? 'eye' : 'puzzle'}>
           {kindLabel}
         </Badge>
         {c.status === 'open' && !mine && (
@@ -139,7 +140,7 @@ function PendingCard({ c, meId, members, index }: { c: Challenge; meId: string; 
         <div className={styles.pendingText}>
           <strong>{iChallenged ? `Retaste a ${rival?.name ?? 'un compañero'}` : `${rival?.name ?? 'Un compañero'} te retó`}</strong>
           <span className="muted">
-            {c.kind === 'rush' ? 'Rush 3 min' : `${c.puzzleIds.length} ejercicios`}
+            {challengeLabel(c)}
             {rivalPlayed ? ' · ya jugó, ¡te toca!' : ''}
           </span>
         </div>
@@ -269,7 +270,7 @@ export function ChallengesTab({ challenges, members, meId }: TabProps) {
     if (!byId.has(rivalId)) return { label: 'Ya no está en el club', sent: true, sending: false, onSend: () => undefined };
     const thisOne = Boolean(sentFrom[c.id]) || challenges.some((x) => x.status === 'open' && x.rematchOf === c.id);
     // Con un reto mío sin jugar contra el mismo rival, el repositorio no crea otro
-    const another = Object.values(sentFrom).includes(rivalId) || pendingMine.some((x) => x.challengerId === meId && x.opponentId === rivalId);
+    const another = challenges.some((x) => sentFrom[x.id] === rivalId && x.kind === c.kind) || pendingMine.some((x) => x.challengerId === meId && x.opponentId === rivalId && x.kind === c.kind);
     return {
       label: thisOne ? 'Revancha enviada' : another ? 'Reto enviado' : 'Revancha',
       sent: thisOne || another,
@@ -406,9 +407,18 @@ export function NewChallengeModal({ open, onClose, members, meId, initialOpponen
           <button type="button" className={[styles.chip, kind === 'rush' && styles.chipOn].filter(Boolean).join(' ')} onClick={() => setKind('rush')} aria-pressed={kind === 'rush'}>
             Rush 3 min
           </button>
+          {(['posiciones', 'jugadas'] as const).map((k) => (
+            <button key={k} type="button" className={[styles.chip, kind === k && styles.chipOn].filter(Boolean).join(' ')} onClick={() => setKind(k)} aria-pressed={kind === k}>
+              {challengeLabel({ kind: k })}
+            </button>
+          ))}
         </div>
         <p className="muted" style={{ fontSize: '0.85rem', margin: 0 }}>
-          {kind === 'puzzles'
+          {kind === 'posiciones'
+            ? 'Las mismas 3 posiciones: memorizarlas y armarlas. Gana quien ponga más piezas bien; si empatan, quien falle menos y luego el más rápido.'
+            : kind === 'jugadas'
+              ? 'Las mismas 3 secuencias: verlas y repetirlas sin ayuda. Gana quien repita más sin errores; si empatan, quien falle menos y luego el más rápido.'
+              : kind === 'puzzles'
             ? 'Los mismos 5 ejercicios para los dos, a la medida de ambos ratings. Gana quien resuelva más; si empatan, quien falle menos y luego el más rápido.'
             : 'Tres minutos, la misma lista de ejercicios de dificultad creciente y 3 vidas. Gana quien resuelva más.'}{' '}
           Tu rival tiene 72 horas para responder.

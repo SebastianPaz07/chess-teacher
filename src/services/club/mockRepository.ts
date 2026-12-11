@@ -3,15 +3,16 @@ import { addDays, diffDays, toDateKey, weekStart } from '@/lib/date';
 import { hashString, seededRandom } from '@/lib/random';
 import { levelFromXp } from '@/services/game/xp';
 import { BOTS, botMember, botProfile, demoClubName, emptyStats, type BotProfile } from './bots';
-import { CHALLENGE_TTL_HOURS, pickChallengePuzzles, pickWeeklyPuzzles, scoreChallenge, simulateRun } from './challenges';
+import { CHALLENGE_TTL_HOURS, challengeLabel, piecesIn, pickChallengePuzzles, pickWeeklyPuzzles, scoreChallenge, simulateRun } from './challenges';
 import type { ClubRepository, MyProfile } from './ClubRepository';
 import { canRemove, cleanWallText, computeLeaderboard, sumActivity, visibleStreak, weeklyGoal, type LeaderInput } from './logic';
-import type { Challenge, Club, ClubWeek, DailyActivity, FeedComment, FeedItem, Member, MemberRole, MemberStats, MemberSummary, Nudge, Session, WallReply, WeekMetric, WeekResult } from './types';
+import type { Challenge, ChallengeKind, Club, ClubWeek, DailyActivity, FeedComment, FeedItem, Member, MemberRole, MemberStats, MemberSummary, Nudge, Session, WallReply, WeekMetric, WeekResult } from './types';
 import { BOT_POSTS, pickReply, SEED_POSTS } from './wall';
 
 /** Puzzle mínimo que necesita el mock para armar retos. */
 export interface PoolPuzzle {
   id: string;
+  fen?: string;
   rating: number;
   solution: string[];
 }
@@ -351,7 +352,11 @@ export function createMockRepository(deps: MockDeps): ClubRepository & { _db: ()
       if (!b || c.results.some((x) => x.memberId === b.id)) continue;
       if (!force && (c.replyAt ?? 0) > deps.realNow()) continue;
       const rating = db.stats[b.id]?.rating ?? b.rating;
-      const ratings = c.puzzleIds.map((pid) => pool.find((p) => p.id === pid)?.rating ?? rating);
+      // En posiciones se puntúa por pieza acertada: una tirada por pieza
+      const ratings = c.puzzleIds.flatMap((pid) => {
+        const p = pool.find((x) => x.id === pid);
+        return Array<number>(c.kind === 'posiciones' && p?.fen ? piecesIn(p.fen) : 1).fill(p?.rating ?? rating);
+      });
       const run = simulateRun(rating, ratings, c.kind, `${c.id}:${b.id}`);
       c.results.push({ memberId: b.id, ...run, finishedAt: nowIso() });
       settle(c);
@@ -838,11 +843,11 @@ export function createMockRepository(deps: MockDeps): ClubRepository & { _db: ()
       const { replyAt: _r, ...rest } = c;
       return rest;
     },
-    async createChallenge(opponentId: string, kind: 'puzzles' | 'rush', rematchOf?: string) {
+    async createChallenge(opponentId: string, kind: ChallengeKind, rematchOf?: string) {
       requireClub();
       await wait();
       if (opponentId === me()) throw new Error('No puedes retarte a ti mismo');
-      const open = db.challenges.find((c) => c.status === 'open' && c.challengerId === me() && c.opponentId === opponentId && !c.results.some((r) => r.memberId === me()));
+      const open = db.challenges.find((c) => c.status === 'open' && c.kind === kind && c.challengerId === me() && c.opponentId === opponentId && !c.results.some((r) => r.memberId === me()));
       if (open) return open;
       const pool = await deps.pool();
       const id = uid('c');
@@ -863,7 +868,7 @@ export function createMockRepository(deps: MockDeps): ClubRepository & { _db: ()
         replyAt: deps.realNow() + (lo + Math.random() * (hi - lo)) * 1000,
       };
       db.challenges.push(c);
-      pushFeed(me(), 'challenge', 'sword', `retó a ${memberName(opponentId)} (${kind === 'rush' ? 'rush de 3 min' : '5 ejercicios'})`);
+      pushFeed(me(), 'challenge', 'sword', `retó a ${memberName(opponentId)} (${challengeLabel({ kind }).toLowerCase()})`);
       persist();
       notify();
       return c;

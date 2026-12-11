@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { PieceScene } from '@/components/illustrations/PieceScene';
 import { MenuCards } from '@/components/layout/MenuCards';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Badge, Button, Card, Loader } from '@/components/ui';
@@ -8,7 +7,8 @@ import { loadPuzzles } from '@/content/puzzles';
 import { resolveFen } from '@/services/chess/chessUtils';
 import { useGameStore } from '@/store/gameStore';
 import { useProgressStore } from '@/store/progressStore';
-import { compare, formatTime, fromFen, LEVELS, levelOf, memoryXp, type MemoryLevel, type Placement } from './position';
+import { compare, formatTime, fromFen, LEVELS, levelOf, memoryXp, simplePosition, type MemoryLevel, type Placement } from './position';
+import { PositionBuilder } from './PositionBuilder';
 import { SetupBoard } from './SetupBoard';
 
 export function MemoryPage() {
@@ -58,6 +58,16 @@ function Rounds({ level, name }: { level: MemoryLevel; name: string }) {
 
   const load = useCallback(() => {
     setFailed(false);
+    if (level === 'inicial') {
+      // Casi no hay partidas reales con tan pocas piezas: se generan
+      const list = Array.from({ length: 200 }, (): Position => {
+        const placement = simplePosition();
+        return { id: `ini-${Object.entries(placement).sort().join('')}`, placement, orientation: 'white' };
+      });
+      setPool(list);
+      pick(list);
+      return;
+    }
     loadPuzzles()
       .then((all) => {
         const list = all
@@ -100,10 +110,6 @@ function Timer({ since }: { since: number }) {
   );
 }
 
-const PIECES = ['K', 'Q', 'R', 'B', 'N', 'P'];
-const NAMES: Record<string, string> = { K: 'rey', Q: 'dama', R: 'torre', B: 'alfil', N: 'caballo', P: 'peón' };
-const ERASE = 'borrar';
-
 type Phase =
   | { step: 'ver' }
   | { step: 'armar'; memorize: number }
@@ -113,7 +119,6 @@ function Round({ level, position, onRetry, onNext }: { level: MemoryLevel; posit
   const [phase, setPhase] = useState<Phase>({ step: 'ver' });
   const [since, setSince] = useState(() => Date.now());
   const [answer, setAnswer] = useState<Placement>({});
-  const [tool, setTool] = useState('wK');
   const dispatch = useGameStore((s) => s.dispatch);
   const { placement, orientation, id } = position;
   const total = Object.keys(placement).length;
@@ -123,16 +128,7 @@ function Round({ level, position, onRetry, onNext }: { level: MemoryLevel; posit
     setSince(Date.now());
   };
 
-  const place = (square: string) => {
-    setAnswer((a) => {
-      const next = { ...a };
-      if (tool === ERASE || next[square] === tool) delete next[square];
-      else next[square] = tool;
-      return next;
-    });
-  };
-
-  const check = () => {
+  const check = (answer: Placement) => {
     if (phase.step !== 'armar') return;
     const build = Date.now() - since;
     const r = compare(placement, answer);
@@ -168,32 +164,7 @@ function Round({ level, position, onRetry, onNext }: { level: MemoryLevel; posit
           </Badge>
         </div>
         <p className="muted" style={{ margin: 0 }}>Elige una pieza y toca la casilla. {side}</p>
-        <SetupBoard id="armar" position={answer} orientation={orientation} onChange={setAnswer} onSquare={place} />
-        <div role="group" aria-label="Piezas" style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 6, justifyItems: 'center' }}>
-          {['w', 'b'].flatMap((color) =>
-            PIECES.map((p) => (
-              <button
-                key={color + p}
-                type="button"
-                aria-pressed={tool === color + p}
-                aria-label={`${NAMES[p]} ${color === 'w' ? 'blanco' : 'negro'}`}
-                onClick={() => setTool(color + p)}
-                style={{ padding: 3, cursor: 'pointer', background: 'transparent', borderRadius: 16, border: `3px solid ${tool === color + p ? 'var(--color-primary)' : 'transparent'}` }}
-              >
-                <PieceScene scene={{ b: color === 'w' ? p : p.toLowerCase() }} size={40} />
-              </button>
-            )),
-          )}
-        </div>
-        <div className="row">
-          <Button variant={tool === ERASE ? 'accent' : 'secondary'} aria-pressed={tool === ERASE} onClick={() => setTool(ERASE)}>
-            Borrador
-          </Button>
-          <Button variant="ghost" onClick={() => setAnswer({})}>
-            Vaciar
-          </Button>
-          <Button onClick={check}>Comprobar</Button>
-        </div>
+        <PositionBuilder answer={answer} setAnswer={setAnswer} orientation={orientation} onCheck={check} />
       </div>
     );
 

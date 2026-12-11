@@ -1,4 +1,5 @@
 import type { Exercise } from '@/content/schema';
+import { allTraps } from '@/content/traps';
 import { hashString, seededRandom, shuffle } from '@/lib/random';
 import type { ChallengeKind, ChallengeResult } from './types';
 
@@ -7,8 +8,20 @@ export const RUSH_SECONDS = 180;
 export const RUSH_STRIKES = 3;
 export const WEEKLY_PUZZLES = 10;
 export const CHALLENGE_TTL_HOURS = 72;
+export const MEMORY_ROUNDS = 3;
 
-type PuzzleLike = Pick<Exercise, 'id' | 'rating' | 'solution'>;
+export const isMemoryKind = (kind: ChallengeKind) => kind === 'posiciones' || kind === 'jugadas';
+
+export function challengeLabel(c: { kind: ChallengeKind; puzzleIds?: string[] }): string {
+  if (c.kind === 'rush') return 'Rush de 3 min';
+  if (c.kind === 'posiciones') return 'Memoria de posiciones';
+  if (c.kind === 'jugadas') return 'Memoria de jugadas';
+  return `${c.puzzleIds?.length ?? CHALLENGE_PUZZLES} ejercicios`;
+}
+
+export const piecesIn = (fen: string) => fen.split(' ')[0].replace(/[^a-z]/gi, '').length;
+
+type PuzzleLike = Pick<Exercise, 'id' | 'rating' | 'solution'> & { fen?: string };
 
 /** Puzzles cercanos a `target` (se amplía la ventana hasta tener suficientes). */
 function near<T extends PuzzleLike>(pool: T[], target: number, min: number): T[] {
@@ -28,6 +41,19 @@ function near<T extends PuzzleLike>(pool: T[], target: number, min: number): T[]
 export function pickChallengePuzzles<T extends PuzzleLike>(pool: T[], kind: ChallengeKind, ratingA: number, ratingB: number, seed: string): string[] {
   const rand = seededRandom(hashString(seed));
   const avg = Math.round((ratingA + ratingB) / 2);
+  // Memoria no depende del rating: tres rondas de dificultad creciente
+  if (kind === 'jugadas') {
+    return shuffle(allTraps.filter((t) => t.category !== 'gambito' && t.category !== 'defensa'), rand)
+      .slice(0, MEMORY_ROUNDS)
+      .sort((a, b) => a.moves.length - b.moves.length)
+      .map((t) => t.id);
+  }
+  if (kind === 'posiciones') {
+    return [[5, 8], [9, 12], [13, 16]].flatMap(([min, max]) => {
+      const fits = pool.filter((p) => p.fen && piecesIn(p.fen) >= min && piecesIn(p.fen) <= max);
+      return shuffle(fits, rand).slice(0, 1).map((p) => p.id);
+    });
+  }
   if (kind === 'puzzles') {
     return shuffle(near(pool, avg, CHALLENGE_PUZZLES * 4), rand)
       .slice(0, CHALLENGE_PUZZLES)

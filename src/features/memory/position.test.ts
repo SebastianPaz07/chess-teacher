@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compare, formatTime, fromFen, levelOf, memoryXp } from './position';
+import { compare, formatTime, fromFen, levelOf, memoryXp, simplePosition } from './position';
 
 const target = fromFen('4k3/8/8/8/8/8/4P3/4K3 w - - 0 1');
 
@@ -13,6 +13,14 @@ describe('memoria de posiciones', () => {
     const r = compare(target, { e8: 'bK', e2: 'wN', a1: 'wQ' });
     expect(r).toMatchObject({ correct: 1, total: 3, missing: ['e1'], wrong: ['e2'], extra: ['a1'], accuracy: 0.25 });
     expect(compare(target, target).accuracy).toBe(1);
+  });
+
+  it('nivel inicial: 3 o 4 piezas, con los dos reyes', () => {
+    for (let i = 0; i < 200; i++) {
+      const pieces = Object.values(simplePosition());
+      expect([3, 4]).toContain(pieces.length);
+      expect(pieces).toEqual(expect.arrayContaining(['wK', 'bK']));
+    }
   });
 
   it('puntos y tiempo', () => {
