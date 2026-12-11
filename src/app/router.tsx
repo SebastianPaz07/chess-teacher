@@ -14,6 +14,9 @@ const MapPage = page(() => import('@/features/gamification/MapPage'), 'MapPage')
 const LessonPage = page(() => import('@/features/lessons/LessonPage'), 'LessonPage');
 const PracticeHubPage = page(() => import('@/features/exercises/PracticeHubPage'), 'PracticeHubPage');
 const PracticePage = page(() => import('@/features/exercises/PracticePage'), 'PracticePage');
+const TrapsPage = page(() => import('@/features/traps/TrapsPage'), 'TrapsPage');
+const TrapPage = page(() => import('@/features/traps/TrapPage'), 'TrapPage');
+const EndlessPage = page(() => import('@/features/traps/EndlessPage'), 'EndlessPage');
 const ReviewPage = page(() => import('@/features/review/ReviewPage'), 'ReviewPage');
 const OpeningsPage = page(() => import('@/features/openings/OpeningsPage'), 'OpeningsPage');
 const OpeningDetailPage = page(() => import('@/features/openings/OpeningDetailPage'), 'OpeningDetailPage');
@@ -49,6 +52,9 @@ export const router = createBrowserRouter([
       { path: 'leccion/:lessonId', element: withSuspense(<LessonPage />) },
       { path: 'practica', element: withSuspense(<PracticeHubPage />) },
       { path: 'practica/ejercicios', element: withSuspense(<PracticePage />) },
+      { path: 'practica/jugadas', element: withSuspense(<TrapsPage />) },
+      { path: 'practica/jugadas/sin-fin', element: withSuspense(<EndlessPage />) },
+      { path: 'practica/jugadas/:trapId', element: withSuspense(<TrapPage />) },
       // Antes el progreso colgaba de Práctica: un enlace guardado sigue funcionando
       { path: 'practica/progreso', element: <Navigate to="/progreso" replace /> },
       { path: 'repaso', element: withSuspense(<ReviewPage />) },

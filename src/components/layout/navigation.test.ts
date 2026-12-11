@@ -6,7 +6,7 @@ describe('navegación', () => {
   it('marca la sección de cada pantalla', () => {
     const expected: Record<string, string[]> = {
       Hoy: ['/', '/semana'],
-      Práctica: ['/practica', '/practica/ejercicios','/repaso', '/rush'],
+      Práctica: ['/practica', '/practica/ejercicios', '/practica/jugadas', '/repaso', '/rush'],
       Club: ['/club', '/club/semana', '/club/reto/1', '/unirse/ABC', '/crear-club/x'],
       Índice: ['/mapa', '/mapa/capitulos', '/leccion/fund-01-tablero', '/aperturas', '/aperturas/francesa', '/partidas', '/biblioteca', '/test-nivel'],
       Perfil: ['/perfil', '/progreso', '/logros', '/ajustes', '/ajustes/'],

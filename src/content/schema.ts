@@ -171,3 +171,17 @@ export const ResourceSchema = z.object({
   tags: z.array(z.string()),
 });
 export type Resource = z.infer<typeof ResourceSchema>;
+
+/** Jugada ganadora (trampa, gambito, mate o defensa) para ver y repetir de memoria. */
+export const TrapSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  category: z.enum(['trampa', 'gambito', 'mate', 'defensa']),
+  opening: z.string(),
+  side: z.enum(['w', 'b']),
+  summary: z.string(),
+  /** Jugadas en SAN separadas por espacios, desde la posición inicial */
+  moves: z.string().transform((s) => s.trim().split(/\s+/)),
+  notes: z.record(z.string(), z.string()).default({}),
+});
+export type Trap = z.infer<typeof TrapSchema>;

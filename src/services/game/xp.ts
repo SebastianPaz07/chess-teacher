@@ -45,6 +45,8 @@ export const XP = {
   reviewCard: 8,
   openingLine: 20,
   guessMove: 5,
+  trapClean: 15,
+  trapHelped: 6,
   rushPerPoint: 4,
   questReward: 40,
   dailyPlanComplete: 60,
@@ -59,4 +61,16 @@ export function comboMultiplier(combo: number): number {
   if (combo >= 8) return 3;
   if (combo >= 4) return 2;
   return 1;
+}
+
+export interface TrapRecord {
+  times: number;
+  /** Repetida sin errores ni ayuda */
+  mastered: boolean;
+}
+
+/** Puntos por repetir una jugada ganadora: la primera vez, y la diferencia al dominarla. Repetir de más no suma. */
+export function trapXp(prev: TrapRecord | undefined, clean: boolean): number {
+  if (!prev) return clean ? XP.trapClean : XP.trapHelped;
+  return clean && !prev.mastered ? XP.trapClean - XP.trapHelped : 0;
 }

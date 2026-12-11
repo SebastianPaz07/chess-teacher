@@ -4,7 +4,7 @@ import { applyEvent, initialGameState } from './engine';
 import { questsForDay } from './quests';
 import { DAILY_GAIN_CAP, expectedScore, updateRating } from './rating';
 import { consecutiveDays, displayStreak, initialStreak, registerActivity } from './streak';
-import { comboMultiplier, levelFromXp, levelProgress, rankForLevel, xpForLevel } from './xp';
+import { comboMultiplier, levelFromXp, levelProgress, rankForLevel, trapXp, xpForLevel } from './xp';
 
 const D = '2026-11-22';
 
@@ -191,5 +191,18 @@ describe('días seguidos jugando', () => {
   it('un día sin jugar corta la cuenta', () => {
     expect(consecutiveDays(days('2026-11-20', '2026-11-21', '2026-11-25'), '2026-11-25')).toBe(1);
     expect(consecutiveDays(days('2026-11-22', '2026-11-23'), '2026-11-25')).toBe(0);
+  });
+});
+
+describe('puntos de memoria de jugadas', () => {
+  it('da puntos la primera vez y la diferencia al dominarla, sin tocar el rating', () => {
+    expect(trapXp(undefined, true)).toBe(15);
+    expect(trapXp(undefined, false)).toBe(6);
+    expect(trapXp({ times: 1, mastered: false }, true)).toBe(9);
+    expect(trapXp({ times: 2, mastered: true }, true)).toBe(0);
+    const before = initialGameState('2026-12-11');
+    const { state } = applyEvent(before, { type: 'TRAP_TRAINED', id: 'x', xp: 15 }, '2026-12-11');
+    expect(state.history['2026-12-11']).toBeGreaterThanOrEqual(15);
+    expect(state.rating).toBe(before.rating);
   });
 });

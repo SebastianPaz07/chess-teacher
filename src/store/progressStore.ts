@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { Level } from '@/content/schema';
 import { todayKey } from '@/lib/date';
+import type { TrapRecord } from '@/services/game/xp';
 import type { LessonRecord, MasteryRecord, ProgressSnapshot } from '@/services/scheduler/progression';
 import { storeKey, zustandStorage } from '@/services/storage/localStorageAdapter';
 
@@ -14,6 +15,9 @@ interface ExerciseRecord {
 interface ProgressState extends ProgressSnapshot {
   exercises: Record<string, ExerciseRecord>;
   openingLines: Record<string, { times: number; lastAt: string; bestMistakes: number }>;
+  /** Memoria de jugadas completadas (colección y sin fin) */
+  traps: Record<string, TrapRecord>;
+  recordTrap: (id: string, clean: boolean) => void;
   /** Punto donde quedó cada lección sin terminar, para retomarla */
   lessonDrafts: Record<string, { index: number; mistakes: number }>;
   saveLessonDraft: (lessonId: string, draft: { index: number; mistakes: number } | null) => void;
@@ -38,6 +42,13 @@ export const useProgressStore = create<ProgressState>()(
       exercises: {},
       openingLines: {},
       lessonDrafts: {},
+      traps: {},
+
+      recordTrap: (id, clean) =>
+        set((s) => {
+          const prev = s.traps[id];
+          return { traps: { ...s.traps, [id]: { times: (prev?.times ?? 0) + 1, mastered: clean || !!prev?.mastered } } };
+        }),
 
       saveLessonDraft: (lessonId, draft) =>
         set((s) => {

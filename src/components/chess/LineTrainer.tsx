@@ -14,10 +14,16 @@ export interface LineResult {
   /** Jugadas acertadas a la primera y sin ayuda */
   firstTry: number;
   total: number;
+  /** Pidió ver alguna jugada */
+  helped: boolean;
 }
 
 interface LineTrainerProps {
   moves: string[];
+  /** Posición de partida; por defecto, la inicial */
+  fen?: string;
+  /** `false`: la flecha solo sale si se pide */
+  autoHint?: boolean;
   /** Bando que juega el alumno; `both`: mueve los dos (aprenderse una partida entera) */
   side: 'w' | 'b' | 'both';
   /** Lado del tablero que queda abajo (por defecto, el del alumno) */
@@ -34,9 +40,9 @@ interface LineTrainerProps {
 const turnOf = (ply: number) => (ply % 2 === 0 ? 'w' : 'b');
 
 /** Entrenador de líneas: el alumno juega (hay que acertar para avanzar) y, si juega un bando, el rival responde solo. */
-export function LineTrainer({ moves, side, orientation, notes = {}, startPly = 0, feedbackFirst, onFinish, maxWidth }: LineTrainerProps) {
+export function LineTrainer({ moves, fen: startFen = START_FEN, autoHint = true, side, orientation, notes = {}, startPly = 0, feedbackFirst, onFinish, maxWidth }: LineTrainerProps) {
   const [initial] = useState(() => {
-    const c = new Chess(START_FEN);
+    const c = new Chess(startFen);
     for (const san of moves.slice(0, startPly)) trySan(c, san);
     return c;
   });
@@ -52,8 +58,15 @@ export function LineTrainer({ moves, side, orientation, notes = {}, startPly = 0
   const [message, setMessage] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const finished = useRef(false);
+  const [revealed, setRevealed] = useState(false);
+  const [helped, setHelped] = useState(false);
+  // Media jugada de la partida en la que empieza la línea (para el turno y la numeración)
+  const [offset] = useState(() => {
+    const parts = startFen.split(' ');
+    return (Number(parts[5] ?? 1) - 1) * 2 + (parts[1] === 'b' ? 1 : 0);
+  });
 
-  const mine = (i: number) => side === 'both' || turnOf(i) === side;
+  const mine = (i: number) => side === 'both' || turnOf(offset + i) === side;
   const playerTotal = moves.slice(startPly).filter((_, i) => mine(startPly + i)).length;
 
   const apply = (san: string) => {
@@ -72,7 +85,7 @@ export function LineTrainer({ moves, side, orientation, notes = {}, startPly = 0
       if (!finished.current) {
         finished.current = true;
         sound.correct();
-        onFinish?.({ mistakes, correct, firstTry, total: playerTotal });
+        onFinish?.({ mistakes, correct, firstTry, total: playerTotal, helped });
       }
       return;
     }
@@ -93,7 +106,8 @@ export function LineTrainer({ moves, side, orientation, notes = {}, startPly = 0
   const onMove = (from: string, to: string) => {
     const expected = moves[ply];
     const probe = new Chess(chessRef.current.fen());
-    const m = tryMove(probe, from, to);
+    // Coronaciones menores: se respeta la pieza que pide la línea
+    const m = tryMove(probe, from, to, expected.split('=')[1]?.[0]?.toLowerCase());
     if (!m) return false;
     if (sameMove(m.san, expected)) {
       apply(expected);
@@ -101,6 +115,7 @@ export function LineTrainer({ moves, side, orientation, notes = {}, startPly = 0
       setCorrect((c) => c + 1);
       if (missesHere === 0) setFirstTry((c) => c + 1);
       setMissesHere(0);
+      setRevealed(false);
       setMessage(null);
       setPly((p) => p + 1);
       return true;
@@ -109,13 +124,14 @@ export function LineTrainer({ moves, side, orientation, notes = {}, startPly = 0
     sound.wrong();
     setMistakes((x) => x + 1);
     setMissesHere((x) => x + 1);
-    setMessage(missesHere >= 1 ? 'Fíjate en la flecha.' : 'Esa no es la jugada. ¡Inténtalo otra vez!');
+    setMessage(autoHint && missesHere >= 1 ? 'Fíjate en la flecha.' : 'Esa no es la jugada. ¡Inténtalo otra vez!');
     return false;
   };
 
   const isPlayerTurn = !done && ply >= startPly && ply < moves.length && mine(ply);
+  const showHint = revealed || (autoHint && missesHere >= 2);
   const hintArrow = (() => {
-    if (!isPlayerTurn || missesHere < 2) return undefined;
+    if (!isPlayerTurn || !showHint) return undefined;
     const probe = new Chess(chessRef.current.fen());
     const m = trySan(probe, moves[ply]);
     return m ? [[m.from, m.to, 'rgb(224, 165, 38)'] as [string, string, string]] : undefined;
@@ -129,8 +145,8 @@ export function LineTrainer({ moves, side, orientation, notes = {}, startPly = 0
   );
   const help = isPlayerTurn && (
     <div className={styles.controls}>
-      <Button size="sm" variant="ghost" onClick={() => setMissesHere(2)}>
-        Mostrar jugada{missesHere >= 2 && hintArrow ? `: ${toSpanishSan(moves[ply])}` : ''}
+      <Button size="sm" variant="ghost" onClick={() => { setRevealed(true); setHelped(true); }}>
+        Mostrar jugada{hintArrow ? `: ${toSpanishSan(moves[ply])}` : ''}
       </Button>
     </div>
   );
@@ -138,7 +154,7 @@ export function LineTrainer({ moves, side, orientation, notes = {}, startPly = 0
   return (
     <div className={styles.wrap}>
       <div className="row">
-        <Badge tone="primary">{side === 'both' ? (turnOf(ply) === 'w' ? 'Mueven blancas' : 'Mueven negras') : side === 'w' ? 'Juegas con blancas' : 'Juegas con negras'}</Badge>
+        <Badge tone="primary">{side === 'both' ? (turnOf(offset + ply) === 'w' ? 'Mueven blancas' : 'Mueven negras') : side === 'w' ? 'Juegas con blancas' : 'Juegas con negras'}</Badge>
         <Badge tone="success">
           <Icon name="check" weight="bold" size="1em" /> {correct}/{playerTotal}
         </Badge>
@@ -156,7 +172,7 @@ export function LineTrainer({ moves, side, orientation, notes = {}, startPly = 0
       />
       {feedbackFirst && feedback}
       {feedbackFirst && help}
-      <MoveList moves={moves} current={ply - 1} hideFrom={done ? undefined : ply} />
+      <MoveList moves={moves} startPly={offset} current={ply - 1} hideFrom={done ? undefined : ply} />
       {!feedbackFirst && feedback}
       {!feedbackFirst && help}
     </div>

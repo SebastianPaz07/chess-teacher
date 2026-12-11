@@ -4,6 +4,7 @@ import { resolveFen, trySan } from '@/services/chess/chessUtils';
 import { isIconName } from '@/components/ui/Icon';
 import { THEMES } from '@/services/scheduler/weekPlan';
 import { allExercises, allGames, allLessons, allOpenings, getExercise, getResource, modules } from './registry';
+import { allTraps } from './traps';
 
 /** Aplica jugadas SAN y devuelve la posición final (falla si alguna es ilegal). */
 function play(fen: string, moves: string[], label: string) {
@@ -145,5 +146,31 @@ describe('lecciones con video', () => {
     for (const t of Object.values(THEMES)) expect(isIconName(t.icon), t.icon).toBe(true);
     for (const o of allOpenings) expect(isIconName(o.icon), `${o.id}: ${o.icon}`).toBe(true);
     expect(new Set(allOpenings.map((o) => o.icon)).size).toBe(allOpenings.length);
+  });
+});
+
+describe('memoria de jugadas', () => {
+  const value: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+
+  it('ids únicos', () => {
+    expect(new Set(allTraps.map((t) => t.id)).size).toBe(allTraps.length);
+  });
+
+  it.each(allTraps.map((t) => [t.id, t] as const))('%s es legal y gana lo que promete', (_id, t) => {
+    const c = play('start', t.moves, t.id);
+    for (const ply of Object.keys(t.notes)) expect(Number(ply), `${t.id}: nota fuera de la línea`).toBeLessThanOrEqual(t.moves.length);
+    if (t.category === 'mate') expect(c.isCheckmate(), `${t.id} debería terminar en mate`).toBe(true);
+    if (t.category !== 'trampa' || c.isCheckmate()) return;
+    // Material a favor del alumno, siguiendo los intercambios que queden pendientes
+    const score = (x: Chess): number => {
+      let best = x.board().flat().reduce((sum, p) => sum + (p ? (p.color === x.turn() ? 1 : -1) * value[p.type] : 0), 0);
+      for (const m of x.moves({ verbose: true }).filter((m) => m.captured)) {
+        x.move(m);
+        best = Math.max(best, -score(x));
+        x.undo();
+      }
+      return best;
+    };
+    expect(c.turn() === t.side ? score(c) : -score(c), `${t.id}: sin ventaja de material`).toBeGreaterThan(0);
   });
 });

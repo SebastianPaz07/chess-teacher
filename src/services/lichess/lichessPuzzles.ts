@@ -71,6 +71,8 @@ export interface FetchOptions {
   rating: number;
   /** Tema de la app (p. ej. «horquilla»); si no, mezcla */
   theme?: string | null;
+  /** Filtro directo de Lichess (p. ej. una apertura: «Italian_Game»); manda sobre `theme` */
+  angle?: string;
   /** Ids que no deben repetirse */
   exclude: Set<string>;
   timeoutMs?: number;
@@ -80,11 +82,11 @@ export interface FetchOptions {
  * Trae ejercicios nuevos de Lichess que no estén en `exclude`. Devuelve los
  * que alcance a traer (puede ser menos, o ninguno si no hay conexión).
  */
-export async function fetchLichessPuzzles({ count, rating, theme, exclude, timeoutMs = 6000 }: FetchOptions): Promise<Exercise[]> {
+export async function fetchLichessPuzzles({ count, rating, theme, angle: forced, exclude, timeoutMs = 6000 }: FetchOptions): Promise<Exercise[]> {
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return [];
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-  const angle = theme ? TAG_TO_ANGLE[theme] : undefined;
+  const angle = forced ?? (theme ? TAG_TO_ANGLE[theme] : undefined);
   const difficulty = difficultyFor(rating);
   const got = new Map<string, Exercise>();
   let attempts = 0;
