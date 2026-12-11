@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
-import { Badge, Button, Skeleton } from '@/components/ui';
+import { Badge, Button, Loader, Skeleton } from '@/components/ui';
 import { Icon } from '@/components/ui/Icon';
 import { loadPuzzlesNear } from '@/content/puzzles';
 import { allOpenings, modules } from '@/content/registry';
@@ -12,6 +12,7 @@ import { difficultyStretch, isCoreTask, type DailyTask } from '@/services/schedu
 import { weakTopics } from '@/services/scheduler/progression';
 import { themeReason, THEMES } from '@/services/scheduler/weekPlan';
 import { projectWeek, type PlannedDay } from '@/services/scheduler/weekProjection';
+import { useAccountPending } from '@/store/accountSyncStore';
 import { useGameStore } from '@/store/gameStore';
 import { useProgressStore } from '@/store/progressStore';
 import { useReviewStore } from '@/store/reviewStore';
@@ -39,6 +40,7 @@ function detail(t: DailyTask): string | null {
 /** Plan de entrenamiento de toda la semana: tema de cada día y lo que se va a trabajar. */
 export function WeekPage() {
   const settings = useSettingsStore();
+  const accountPending = useAccountPending();
   const { themes, level } = useWeekThemes();
   const plan = useDailyPlan();
   const rating = useGameStore((s) => s.rating);
@@ -99,7 +101,7 @@ export function WeekPage() {
       tasks: date === today && plan.ready ? plan.tasks.filter(isCoreTask) : [],
     }));
 
-  if (!settings.onboarded) return <Navigate to="/empezar" replace />;
+  if (!settings.onboarded) return accountPending ? <Loader fullscreen /> : <Navigate to="/empezar" replace />;
 
   const trainingCount = Object.values(themes).filter(Boolean).length;
 

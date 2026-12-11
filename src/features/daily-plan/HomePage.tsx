@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { PieceScene } from '@/components/illustrations/PieceScene';
-import { Button, ProgressBar, Skeleton } from '@/components/ui';
+import { Button, Loader, ProgressBar, Skeleton } from '@/components/ui';
 import { Icon } from '@/components/ui/Icon';
 import { getResource } from '@/content/registry';
 import type { Resource } from '@/content/schema';
@@ -11,6 +11,7 @@ import { ResourceViewer } from '@/features/library/components/ResourceViewer';
 import { NamePrompt } from '@/features/onboarding/NamePrompt';
 import { todayKey } from '@/lib/date';
 import { THEMES } from '@/services/scheduler/weekPlan';
+import { useAccountPending } from '@/store/accountSyncStore';
 import { useClubStore } from '@/store/clubStore';
 import { useSettingsStore } from '@/store/settingsStore';
 import { useDailyPlan } from './hooks/useDailyPlan';
@@ -40,7 +41,9 @@ export function HomePage() {
   /** Libro o video abierto dentro de la app */
   const [resource, setResource] = useState<Resource | null>(null);
 
-  if (!onboarded) return <Navigate to="/empezar" replace />;
+  const accountPending = useAccountPending();
+
+  if (!onboarded) return accountPending ? <Loader fullscreen /> : <Navigate to="/empezar" replace />;
 
   // El saludo siempre lleva nombre: el guardado, el del perfil del club o el que pidamos ahora
   const name = playerName.trim() || profileName?.trim();

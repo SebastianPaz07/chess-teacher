@@ -43,7 +43,7 @@ const SLIDES: { title: string; text: string; features: { icon: string; title: st
 ];
 
 /** Presentación del primer arranque: qué se puede hacer, antes de armar el plan. */
-export function WelcomeTour({ onDone }: { onDone: () => void }) {
+export function WelcomeTour({ onDone, onLogin }: { onDone: () => void; /** Quien ya tiene cuenta entra y recupera su plan, sin armarlo otra vez */ onLogin?: () => void }) {
   const [index, setIndex] = useState(0);
   const slide = SLIDES[index];
   const last = index === SLIDES.length - 1;
@@ -89,6 +89,11 @@ export function WelcomeTour({ onDone }: { onDone: () => void }) {
             {last ? 'Elegir mi nivel' : 'Siguiente'}
           </Button>
         </div>
+        {onLogin && (
+          <Button variant="ghost" block onClick={onLogin}>
+            Ya tengo cuenta
+          </Button>
+        )}
       </footer>
     </div>
   );

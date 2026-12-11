@@ -35,7 +35,8 @@ export function LoginPage() {
   const clubStatus = useClubStore((s) => s.status);
   const refresh = useClubStore((s) => s.refresh);
   const wantsSignup = params.get('registro') === '1';
-  const [mode, setMode] = useState<Mode>(wantsSignup ? 'password' : 'link');
+  // «Ya tengo cuenta» (app recién instalada): con contraseña se entra aquí mismo, el enlace abriría el navegador
+  const [mode, setMode] = useState<Mode>(wantsSignup || params.get('cuenta') === '1' ? 'password' : 'link');
   const [creating, setCreating] = useState(wantsSignup);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

@@ -125,7 +125,9 @@ export function PlanSetupPage() {
   };
   const toggleDay = (d: number) => setDays((ds) => (ds.includes(d) ? ds.filter((x) => x !== d) : [...ds, d]));
 
-  if (firstRun && !tourDone) return <WelcomeTour onDone={() => setTourDone(true)} />;
+  // Con la app recién instalada el navegador está vacío: quien ya tiene cuenta entra y recupera su plan
+  const loginFirst = () => navigate(`/entrar?cuenta=1&next=${encodeURIComponent(joinNext ?? '/')}`);
+  if (firstRun && !tourDone) return <WelcomeTour onDone={() => setTourDone(true)} onLogin={auth.enabled ? loginFirst : undefined} />;
 
   return (
     <div className={styles.page}>

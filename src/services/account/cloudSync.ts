@@ -5,6 +5,7 @@
 import { clearSnapshots } from '@/services/club/snapshot';
 import { freezeStorage } from '@/services/storage/localStorageAdapter';
 import { supabase } from '@/services/supabase/client';
+import { useAccountSyncStore } from '@/store/accountSyncStore';
 import { useAuthStore } from '@/store/authStore';
 import { useClubClaimsStore } from '@/store/clubStore';
 import { useGameStore } from '@/store/gameStore';
@@ -85,8 +86,13 @@ function sync() {
       return;
     }
     ready = true;
+    useAccountSyncStore.setState({ ready: true });
     if (!wasReady) await import('@/services/club/sync').then((m) => m.publishNow());
-  }).catch((e) => console.warn('No se pudo sincronizar la cuenta', e));
+  }).catch((e) => {
+    // Sin conexión o sin tabla: la app sigue con lo que hay en el navegador
+    useAccountSyncStore.setState({ ready: true });
+    console.warn('No se pudo sincronizar la cuenta', e);
+  });
 }
 
 let started = false;
@@ -96,9 +102,11 @@ export function startAccountSync() {
   started = true;
   supabase.auth.onAuthStateChange((_event, session) => {
     const id = session?.user.id ?? null;
+    if (!id) useAccountSyncStore.setState({ ready: true });
     if (id === userId) return;
     userId = id;
     ready = false;
+    if (id) useAccountSyncStore.setState({ ready: false });
     // Fuera del aviso de Supabase: dentro no se pueden hacer consultas
     if (id) setTimeout(() => void sync(), 0);
   });
