@@ -5,7 +5,7 @@ import { useGameSummary } from '@/features/gamification/hooks/useGameSummary';
 import { useGameStore } from '@/store/gameStore';
 import { useReviewStore } from '@/store/reviewStore';
 
-/** Menú de Práctica: ejercicios, memoria de jugadas, repaso y rush. */
+/** Menú de Práctica: ejercicios, memoria de jugadas y de posiciones, repaso y rush. */
 export function PracticeHubPage() {
   const [params] = useSearchParams();
   const { search } = useLocation();
@@ -24,6 +24,7 @@ export function PracticeHubPage() {
         items={[
           { to: '/practica/ejercicios', icon: 'puzzle', title: 'Resolver ejercicios', detail: 'Elige un tema o mezcla todos, siempre a tu nivel.', meta: `Rating ${g.rating}` },
           { to: '/practica/jugadas', icon: 'target', title: 'Memoria de jugadas', detail: 'Trampas, gambitos y mates: míralos y repítelos de memoria.' },
+          { to: '/practica/posiciones', icon: 'eye', title: 'Memoria de posiciones', detail: 'Mira una posición y ármala de memoria contra el cronómetro.' },
           { to: '/repaso', icon: 'review', title: 'Repaso', detail: 'Lo que fallas vuelve justo antes de olvidarlo.', meta: due ? `${due} ${due === 1 ? 'pendiente' : 'pendientes'}` : 'Al día', alert: due > 0 },
           { to: '/rush', icon: 'lightning', title: 'Rush', detail: 'Resuelve todos los que puedas contra el reloj.', meta: rushBest ? `Mejor: ${rushBest}` : undefined },
         ]}

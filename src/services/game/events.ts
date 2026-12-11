@@ -10,6 +10,7 @@ export type GameEvent =
   | { type: 'PUZZLE_SOLVED'; exerciseId: string; themes: string[]; success: boolean; mistakes: number; puzzleRating: number; context: 'practice' | 'review' | 'daily' | 'rush' | 'placement'; hintsUsed?: number }
   | { type: 'REVIEW_DONE'; cardId: string; success: boolean }
   | { type: 'OPENING_TRAINED'; openingId: string; lineIndex: number; mistakes: number }
+  | { type: 'POSITION_REBUILT'; xp: number }
   | { type: 'TRAP_TRAINED'; id: string; xp: number }
   | { type: 'GUESS_GAME_FINISHED'; gameId: string; correct: number; total: number }
   | { type: 'RUSH_FINISHED'; score: number }

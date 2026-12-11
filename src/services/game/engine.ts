@@ -76,6 +76,8 @@ function baseXp(e: GameEvent): { amount: number; reason: string } {
       return { amount: e.success ? XP.reviewCard : 2, reason: 'Repaso' };
     case 'OPENING_TRAINED':
       return { amount: Math.max(5, XP.openingLine - e.mistakes * 5), reason: 'Línea de apertura' };
+    case 'POSITION_REBUILT':
+      return { amount: e.xp, reason: 'Memoria de posiciones' };
     case 'TRAP_TRAINED':
       return { amount: e.xp, reason: 'Memoria de jugadas' };
     case 'GUESS_GAME_FINISHED':

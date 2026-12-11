@@ -17,6 +17,7 @@ const PracticePage = page(() => import('@/features/exercises/PracticePage'), 'Pr
 const TrapsPage = page(() => import('@/features/traps/TrapsPage'), 'TrapsPage');
 const TrapPage = page(() => import('@/features/traps/TrapPage'), 'TrapPage');
 const EndlessPage = page(() => import('@/features/traps/EndlessPage'), 'EndlessPage');
+const MemoryPage = page(() => import('@/features/memory/MemoryPage'), 'MemoryPage');
 const ReviewPage = page(() => import('@/features/review/ReviewPage'), 'ReviewPage');
 const OpeningsPage = page(() => import('@/features/openings/OpeningsPage'), 'OpeningsPage');
 const OpeningDetailPage = page(() => import('@/features/openings/OpeningDetailPage'), 'OpeningDetailPage');
@@ -55,6 +56,7 @@ export const router = createBrowserRouter([
       { path: 'practica/jugadas', element: withSuspense(<TrapsPage />) },
       { path: 'practica/jugadas/sin-fin', element: withSuspense(<EndlessPage />) },
       { path: 'practica/jugadas/:trapId', element: withSuspense(<TrapPage />) },
+      { path: 'practica/posiciones', element: withSuspense(<MemoryPage />) },
       // Antes el progreso colgaba de Práctica: un enlace guardado sigue funcionando
       { path: 'practica/progreso', element: <Navigate to="/progreso" replace /> },
       { path: 'repaso', element: withSuspense(<ReviewPage />) },

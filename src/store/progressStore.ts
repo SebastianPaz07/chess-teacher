@@ -3,6 +3,7 @@ import { persist } from 'zustand/middleware';
 import type { Level } from '@/content/schema';
 import { todayKey } from '@/lib/date';
 import type { TrapRecord } from '@/services/game/xp';
+import type { MemoryLevel } from '@/features/memory/position';
 import type { LessonRecord, MasteryRecord, ProgressSnapshot } from '@/services/scheduler/progression';
 import { storeKey, zustandStorage } from '@/services/storage/localStorageAdapter';
 
@@ -18,6 +19,9 @@ interface ProgressState extends ProgressSnapshot {
   /** Memoria de jugadas completadas (colección y sin fin) */
   traps: Record<string, TrapRecord>;
   recordTrap: (id: string, clean: boolean) => void;
+  /** Memoria de posiciones: las que ya dieron puntos y la mejor marca perfecta por nivel */
+  memory: { rewarded: Record<string, true>; best: Partial<Record<MemoryLevel, { memorize: number; build: number }>> };
+  recordMemory: (r: { id: string; level: MemoryLevel; rewarded: boolean; perfect: boolean; memorize: number; build: number }) => void;
   /** Punto donde quedó cada lección sin terminar, para retomarla */
   lessonDrafts: Record<string, { index: number; mistakes: number }>;
   saveLessonDraft: (lessonId: string, draft: { index: number; mistakes: number } | null) => void;
@@ -43,6 +47,19 @@ export const useProgressStore = create<ProgressState>()(
       openingLines: {},
       lessonDrafts: {},
       traps: {},
+      memory: { rewarded: {}, best: {} },
+
+      recordMemory: ({ id, level, rewarded, perfect, memorize, build }) =>
+        set((s) => {
+          const prev = s.memory.best[level];
+          const better = perfect && (!prev || memorize + build < prev.memorize + prev.build);
+          return {
+            memory: {
+              rewarded: rewarded ? { ...s.memory.rewarded, [id]: true } : s.memory.rewarded,
+              best: better ? { ...s.memory.best, [level]: { memorize, build } } : s.memory.best,
+            },
+          };
+        }),
 
       recordTrap: (id, clean) =>
         set((s) => {
